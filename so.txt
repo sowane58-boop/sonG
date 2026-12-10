@@ -1,0 +1,2072 @@
+```html
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>§¬§à§Þ§á§Ñ§ã §±§à§Ý§ñ §Ú §¢§Ñ§Ý§Ñ§ß§ã§Ñ</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --glass-bg: rgba(255, 255, 255, 0.58);
+      --glass-inner: rgba(255, 255, 255, 0.48);
+      --glass-border: rgba(255, 255, 255, 0.86);
+      --text-main: #2d3834;
+      --text-muted: #5d6c66;
+      --sage: #698e7e;
+      --sage-hover: #587b6c;
+      --lavender: #887eb2;
+      --sand: #c59f72;
+      --peach: #d3967c;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      color: var(--text-main);
+      background-color: #edf2ef;
+      min-height: 100vh;
+      margin: 0;
+      overflow-x: hidden;
+    }
+
+    /* §±§Ý§Ñ§Ó§ß§à §Õ§í§ê§Ñ§ë§Ú§Û §á§Ñ§ã§ä§Ö§Ý§î§ß§í§Û §æ§à§ß */
+    .ambient-bg {
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      background:
+        radial-gradient(circle at 14% 18%, rgba(166, 197, 180, 0.46), transparent 48%),
+        radial-gradient(circle at 86% 16%, rgba(210, 196, 230, 0.44), transparent 50%),
+        radial-gradient(circle at 78% 84%, rgba(238, 206, 184, 0.46), transparent 52%),
+        radial-gradient(circle at 20% 82%, rgba(233, 217, 194, 0.42), transparent 50%),
+        linear-gradient(150deg, #edf2ef 0%, #f6efe7 50%, #eceaf5 100%);
+      animation: ambientBreath 22s ease-in-out infinite alternate;
+    }
+
+    @keyframes ambientBreath {
+      0% {
+        transform: scale(1);
+        filter: saturate(0.96);
+      }
+      50% {
+        transform: scale(1.02);
+        filter: saturate(1.03);
+      }
+      100% {
+        transform: scale(1);
+        filter: saturate(0.98);
+      }
+    }
+
+    /* §³§ä§Ö§Ü§Ý§ñ§ß§ß§í§Ö §Ü§Ñ§â§ä§à§é§Ü§Ú */
+    .glass-card {
+      background: var(--glass-bg);
+      backdrop-filter: blur(22px);
+      -webkit-backdrop-filter: blur(22px);
+      border: 1px solid var(--glass-border);
+      border-radius: 28px;
+      box-shadow:
+        0 14px 36px -18px rgba(45, 56, 52, 0.14),
+        inset 0 1px 0 rgba(255, 255, 255, 0.92);
+      transition: box-shadow 0.3s ease;
+    }
+
+    .glass-card:hover {
+      box-shadow:
+        0 18px 42px -18px rgba(45, 56, 52, 0.18),
+        inset 0 1px 0 rgba(255, 255, 255, 0.96);
+    }
+
+    .glass-inner {
+      background: var(--glass-inner);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid rgba(255, 255, 255, 0.74);
+      border-radius: 22px;
+    }
+
+    .soft-input {
+      background: rgba(255, 255, 255, 0.72);
+      border: 1px solid rgba(105, 142, 126, 0.25);
+      border-radius: 18px;
+      color: var(--text-main);
+      transition: border-color 0.25s ease, background-color 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .soft-input:focus {
+      outline: none;
+      background: rgba(255, 255, 255, 0.94);
+      border-color: rgba(105, 142, 126, 0.65);
+      box-shadow: 0 0 0 4px rgba(105, 142, 126, 0.12);
+    }
+
+    input[type="range"].calm-slider {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 100%;
+      height: 8px;
+      border-radius: 999px;
+      background: rgba(105, 142, 126, 0.22);
+      outline: none;
+      cursor: pointer;
+    }
+
+    input[type="range"].calm-slider::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background: #ffffff;
+      border: 2.5px solid var(--sage);
+      box-shadow: 0 4px 12px rgba(45, 56, 52, 0.16);
+      transition: transform 0.2s ease, border-color 0.2s ease;
+    }
+
+    input[type="range"].calm-slider::-webkit-slider-thumb:hover {
+      transform: scale(1.08);
+      border-color: var(--lavender);
+    }
+
+    input[type="range"].calm-slider::-moz-range-thumb {
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background: #ffffff;
+      border: 2.5px solid var(--sage);
+      box-shadow: 0 4px 12px rgba(45, 56, 52, 0.16);
+      cursor: pointer;
+    }
+
+    .pill-btn {
+      border-radius: 999px;
+      transition: transform 0.18s ease, background-color 0.25s ease, box-shadow 0.25s ease;
+      cursor: pointer;
+    }
+
+    .pill-btn:active {
+      transform: scale(0.98);
+    }
+
+    /* §¨§Ú§Ó§Ñ§ñ §Ó§Ú§Ù§å§Ñ§Ý§Ú§Ù§Ñ§è§Ú§ñ §Ô§à§Ý§à§ã§Ñ / §á§å§Ý§î§ã§Ñ§è§Ú§Ú */
+    .voice-wave-bar {
+      width: 6px;
+      height: 10px;
+      border-radius: 999px;
+      background: linear-gradient(180deg, #698e7e, #887eb2);
+      transition: height 0.18s ease, opacity 0.25s ease;
+      opacity: 0.45;
+    }
+
+    .voice-listening .voice-wave-bar {
+      opacity: 1;
+      animation: voicePulse 1.15s ease-in-out infinite;
+    }
+
+    .voice-listening .voice-wave-bar:nth-child(2) { animation-delay: 0.12s; }
+    .voice-listening .voice-wave-bar:nth-child(3) { animation-delay: 0.24s; }
+    .voice-listening .voice-wave-bar:nth-child(4) { animation-delay: 0.36s; }
+    .voice-listening .voice-wave-bar:nth-child(5) { animation-delay: 0.48s; }
+    .voice-listening .voice-wave-bar:nth-child(6) { animation-delay: 0.60s; }
+    .voice-listening .voice-wave-bar:nth-child(7) { animation-delay: 0.72s; }
+
+    @keyframes voicePulse {
+      0%, 100% { height: 10px; }
+      50% { height: 32px; }
+    }
+
+    .mic-active {
+      box-shadow: 0 0 0 8px rgba(105, 142, 126, 0.22);
+    }
+
+    /* §±§Ý§Ñ§Ó§ß§í§Û §ß§Ñ§Ü§Ý§à§ß §Ü§à§â§à§Þ§í§ã§Ý§Ñ ?§Ó§Ö§ã§à§Ó-§Ü§Ñ§é§Ö§Ý§Ö§Û? */
+    .seesaw-beam {
+      transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+      transform-origin: center center;
+    }
+
+    /* §¥§í§ç§Ñ§ä§Ö§Ý§î§ß§Ñ§ñ §ã§æ§Ö§â§Ñ 4-4-6 */
+    .breath-orb {
+      width: 146px;
+      height: 146px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 35% 30%, rgba(255, 255, 255, 0.95), rgba(136, 126, 178, 0.35) 60%, rgba(105, 142, 126, 0.26));
+      box-shadow:
+        0 0 44px rgba(136, 126, 178, 0.22),
+        inset 0 0 22px rgba(255, 255, 255, 0.85);
+      transition: transform 4s ease-in-out;
+    }
+
+    .breath-orb.inhale {
+      transform: scale(1.26);
+      transition-duration: 4s;
+    }
+
+    .breath-orb.hold {
+      transform: scale(1.26);
+      transition-duration: 0.4s;
+    }
+
+    .breath-orb.exhale {
+      transform: scale(0.85);
+      transition-duration: 6s;
+    }
+
+    /* §­§Ú§ß§Ú§Ú §Ô§Ö§Ü§ã§Ñ§Ô§â§Ñ§Þ§Þ§í §ª §¸§Ù§Ú§ß */
+    .yang-line {
+      height: 7px;
+      width: 100%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, rgba(105, 142, 126, 0.82), rgba(136, 126, 178, 0.82));
+    }
+
+    .yin-line {
+      height: 7px;
+      width: 100%;
+      display: flex;
+      justify-content: space-between;
+      gap: 14px;
+    }
+
+    .yin-line span {
+      flex: 1;
+      height: 100%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, rgba(197, 159, 114, 0.84), rgba(211, 150, 124, 0.84));
+    }
+
+    .fade-in {
+      animation: fadeInSoft 0.38s ease;
+    }
+
+    @keyframes fadeInSoft {
+      from {
+        opacity: 0;
+        transform: translateY(6px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- §±§Ý§Ñ§Ó§ß§à §Õ§í§ê§Ñ§ë§Ú§Û §á§Ñ§ã§ä§Ö§Ý§î§ß§í§Û §æ§à§ß -->
+  <div class="ambient-bg" aria-hidden="true"></div>
+
+  <!-- §®§ñ§Ô§Ü§à§Ö §å§Ó§Ö§Õ§à§Þ§Ý§Ö§ß§Ú§Ö §Ó§Þ§Ö§ã§ä§à §ã§Ú§ã§ä§Ö§Þ§ß§à§Ô§à alert() -->
+  <div id="softToast" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 hidden max-w-md w-[92%] glass-card px-5 py-3.5 text-sm text-[#2d3834] flex items-center justify-between gap-3">
+    <span id="softToastText"></span>
+    <button id="softToastClose" type="button" class="pill-btn px-3.5 py-1.5 text-xs bg-white/85 hover:bg-white text-[#4f5e59]">§°§Ü</button>
+  </div>
+
+  <!-- §®§à§Õ§Ñ§Ý§î§ß§à§Ö §à§Ü§ß§à §Õ§í§ç§Ñ§ä§Ö§Ý§î§ß§à§Û §á§Ñ§å§Ù§í 4-4-6 -->
+  <div id="breathModal" class="fixed inset-0 z-40 hidden items-center justify-center bg-[#2d3834]/20 backdrop-blur-md p-4">
+    <div class="glass-card max-w-md w-full p-7 text-center fade-in">
+      <div class="flex items-center justify-between mb-3">
+        <span class="text-xs text-[#5d6c66]">§³§á§à§Ü§à§Û§ß§Ñ§ñ §ß§Ñ§ã§ä§â§à§Û§Ü§Ñ</span>
+        <button id="closeBreathBtn" type="button" class="pill-btn px-3.5 py-1.5 text-xs bg-white/85 hover:bg-white text-[#4c5b56]">§©§Ñ§Ü§â§í§ä§î</button>
+      </div>
+      <h3 class="text-xl font-medium text-[#2d3834] mb-1">§¥§í§ç§Ñ§ä§Ö§Ý§î§ß§Ñ§ñ §á§Ñ§å§Ù§Ñ 4¨C4¨C6</h3>
+      <p class="text-sm text-[#5d6c66] mb-6">§²§à§Ó§ß§í§Û §è§Ú§Ü§Ý §Õ§í§ç§Ñ§ß§Ú§ñ §á§à§Þ§à§Ô§Ñ§Ö§ä §Ó§Ö§â§ß§å§ä§î §Ó§ß§Ú§Þ§Ñ§ß§Ú§Ö §Ó §è§Ö§ß§ä§â §á§Ö§â§Ö§Õ §Ó§í§Ò§à§â§à§Þ §Ú§Ý§Ú §Ó§Ñ§Ø§ß§í§Þ §ê§Ñ§Ô§à§Þ.</p>
+
+      <div class="flex flex-col items-center justify-center my-3">
+        <div id="breathOrb" class="breath-orb exhale flex items-center justify-center">
+          <span id="breathSeconds" class="text-2xl font-light text-[#2d3834]">4</span>
+        </div>
+        <p id="breathPhaseLabel" class="mt-6 text-base font-medium text-[#35433e]">§¯§Ñ§Ø§Þ§Ú§ä§Ö ?§¯§Ñ§é§Ñ§ä§î §Õ§í§ç§Ñ§ß§Ú§Ö?</p>
+        <p class="text-xs text-[#5d6c66] mt-1">§£§Õ§à§ç 4 §ã§Ö§Ü ¡¤ §©§Ñ§Õ§Ö§â§Ø§Ü§Ñ 4 §ã§Ö§Ü ¡¤ §£§í§Õ§à§ç 6 §ã§Ö§Ü</p>
+      </div>
+
+      <div class="mt-6 flex justify-center">
+        <button id="toggleBreathBtn" type="button" class="pill-btn px-7 py-2.5 text-sm font-medium bg-[#698e7e] hover:bg-[#587b6c] text-white">
+          §¯§Ñ§é§Ñ§ä§î §Õ§í§ç§Ñ§ß§Ú§Ö
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- §³§Ú§ã§ä§Ö§Þ§ß§à§Ö §à§Ü§ß§à §Ù§Ñ§á§â§à§ã§Ñ §â§Ñ§Ù§â§Ö§ê§Ö§ß§Ú§Û Android (§ß§Ñ §â§å§ã§ã§Ü§à§Þ §ñ§Ù§í§Ü§Ö) -->
+  <div id="androidPermissionModal" class="fixed inset-0 z-50 hidden items-end sm:items-center justify-center bg-[#2d3834]/25 backdrop-blur-sm p-3 sm:p-5">
+    <div class="w-full max-w-md bg-[#f8faf9] border border-[#dce4df] rounded-[28px] p-6 shadow-2xl fade-in">
+      <div class="flex items-center gap-3 mb-3.5">
+        <div class="w-11 h-11 rounded-2xl bg-[#698e7e]/15 flex items-center justify-center text-xl">?</div>
+        <div>
+          <p class="text-xs text-[#587b6c] font-medium">§©§Ñ§á§â§à§ã §â§Ñ§Ù§â§Ö§ê§Ö§ß§Ú§Û Android</p>
+          <h3 class="text-base font-medium text-[#2d3834]">§¥§à§ã§ä§å§á §Ü §Õ§Ñ§ß§ß§í§Þ §æ§Ú§ä§ß§Ö§ã-§Ò§â§Ñ§ã§Ý§Ö§ä§Ñ</h3>
+        </div>
+      </div>
+
+      <p class="text-sm text-[#3c4a45] leading-relaxed mb-3.5">
+        §²§Ñ§Ù§â§Ö§ê§Ú§ä§î §á§â§Ú§Ý§à§Ø§Ö§ß§Ú§ð <strong>?§¬§à§Þ§á§Ñ§ã §±§à§Ý§ñ §Ú §¢§Ñ§Ý§Ñ§ß§ã§Ñ?</strong> §ã§é§Ú§ä§í§Ó§Ñ§ä§î §Õ§Ñ§ß§ß§í§Ö §ã§ß§Ñ, §á§å§Ý§î§ã§Ñ §Ú §Õ§ß§Ö§Ó§ß§à§Û §Ñ§Ü§ä§Ú§Ó§ß§à§ã§ä§Ú §ã §å§ã§ä§â§à§Û§ã§ä§Ó§Ñ <strong id="permissionDeviceTitle">Xiaomi Smart Band</strong>?
+      </p>
+
+      <div class="rounded-2xl bg-white border border-[#e3eae6] p-3.5 text-xs text-[#54625d] space-y-1.5 mb-5">
+        <div>? §³§à§ß, §Õ§Ý§Ú§ä§Ö§Ý§î§ß§à§ã§ä§î §Ú §ã§á§à§Ü§à§Û§ã§ä§Ó§Ú§Ö §ß§à§é§ß§à§Ô§à §à§ä§Õ§í§ç§Ñ</div>
+        <div>? §±§å§Ý§î§ã §Ó §á§à§Ü§à§Ö §Ú §å§â§à§Ó§Ö§ß§î §Ó§à§ã§ã§ä§Ñ§ß§à§Ó§Ý§Ö§ß§Ú§ñ</div>
+        <div>? §¥§ß§Ö§Ó§ß§Ñ§ñ §Ñ§Ü§ä§Ú§Ó§ß§à§ã§ä§î §Ú §ß§Ñ§Ô§â§å§Ù§Ü§Ñ</div>
+      </div>
+
+      <div class="flex flex-col gap-2">
+        <button id="allowAlwaysBtn" type="button" class="pill-btn w-full py-2.5 px-4 text-xs sm:text-sm font-medium bg-[#698e7e] hover:bg-[#587b6c] text-white">
+          §²§Ñ§Ù§â§Ö§ê§Ú§ä§î §á§â§Ú §Ú§ã§á§à§Ý§î§Ù§à§Ó§Ñ§ß§Ú§Ú
+        </button>
+        <button id="allowOnceBtn" type="button" class="pill-btn w-full py-2.5 px-4 text-xs sm:text-sm font-medium bg-[#e8f0ec] hover:bg-[#dce7e1] text-[#354640]">
+          §´§à§Ý§î§Ü§à §Ó §ï§ä§à§ä §â§Ñ§Ù
+        </button>
+        <button id="denyPermissionBtn" type="button" class="pill-btn w-full py-2.5 px-4 text-xs sm:text-sm font-medium bg-transparent hover:bg-[#eef2f0] text-[#5d6c66]">
+          §©§Ñ§á§â§Ö§ä§Ú§ä§î
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- §°§ã§ß§à§Ó§ß§à§Û §Ü§à§ß§ä§Ö§Û§ß§Ö§â -->
+  <main class="max-w-6xl mx-auto px-4 sm:px-6 py-6 sm:py-9 space-y-6">
+
+    <!-- 1. §£§Ö§â§ç§ß§ñ§ñ §á§Ñ§ß§Ö§Ý§î §Ú §Þ§ñ§Ô§Ü§Ú§Û §Ñ§ä§Þ§à§ã§æ§Ö§â§ß§í§Û §Õ§Ú§Ù§Ñ§Û§ß -->
+    <header class="glass-card p-5 sm:p-7 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-5">
+      <div class="space-y-1.5">
+        <div class="inline-flex flex-wrap items-center gap-2 px-3.5 py-1 rounded-full bg-white/80 text-xs text-[#55645f]">
+          <span>?</span>
+          <span>§£§Ö§ã§í-§Ü§Ñ§é§Ö§Ý§Ú ¡¤ §²§Ú§ä§Þ§í ¡¤ §­§Ú§Ý§Ñ ¡¤ §¬§ß§Ú§Ô§Ñ §á§Ö§â§Ö§Þ§Ö§ß ¡¤ §·§à§Ý§à§Õ§ß§à§Ö §Ù§Ö§â§Ü§Ñ§Ý§à</span>
+        </div>
+        <h1 class="text-2xl sm:text-3xl font-medium tracking-tight text-[#2d3834]">
+          §¬§à§Þ§á§Ñ§ã §±§à§Ý§ñ §Ú §¢§Ñ§Ý§Ñ§ß§ã§Ñ
+        </h1>
+        <p class="text-sm text-[#5d6c66] max-w-2xl leading-relaxed">
+          §³§á§à§Ü§à§Û§ß§í§Û §ß§Ñ§Ó§Ú§Ô§Ñ§ä§à§â §Õ§Ý§ñ §ã§à§Ò§í§ä§Ú§Û, §ã§à§ã§ä§à§ñ§ß§Ú§Û §Ú §â§Ö§ê§Ö§ß§Ú§Û: §Ò§Ö§Ù §Õ§Ö§Ý§Ö§ß§Ú§ñ §ß§Ñ ?§á§Ý§à§ç§à§Ö? §Ú ?§ç§à§â§à§ê§Ö§Ö? ¡ª §ä§à§Ý§î§Ü§à §Ø§Ú§Ó§à§Ö §â§Ñ§Ó§ß§à§Ó§Ö§ã§Ú§Ö §á§â§à§ä§Ú§Ó§à§á§à§Ý§à§Ø§ß§à§ã§ä§Ö§Û, §ã§à§Ô§Ý§Ñ§ã§à§Ó§Ñ§ß§ß§à§ã§ä§î §ß§Ñ§Þ§Ö§â§Ö§ß§Ú§ñ §Ú §Ò§Ö§â§Ö§Ø§ß§í§Û §ä§Ö§Þ§á.
+        </p>
+      </div>
+
+      <div class="flex flex-wrap items-center gap-2.5">
+        <button id="jumpMirrorBtn" type="button" class="pill-btn px-4 py-2.5 text-xs sm:text-sm font-medium bg-[#4c5b56] hover:bg-[#3c4945] text-white">
+          ? §·§à§Ý§à§Õ§ß§à§Ö §Ù§Ö§â§Ü§Ñ§Ý§à
+        </button>
+        <button id="jumpVoiceBtn" type="button" class="pill-btn px-4 py-2.5 text-xs sm:text-sm font-medium bg-[#698e7e] hover:bg-[#587b6c] text-white">
+          ?? §©§Ñ§Þ§Ö§ä§Ü§Ú §Ú §Ô§à§Ý§à§ã
+        </button>
+        <button id="openBreathBtn" type="button" class="pill-btn px-4 py-2.5 text-xs sm:text-sm font-medium bg-white/85 hover:bg-white text-[#2d3834] border border-white/85">
+          ?? §±§Ñ§å§Ù§Ñ §Õ§í§ç§Ñ§ß§Ú§ñ 4¨C4¨C6
+        </button>
+        <button id="toggleAudioBtn" type="button" class="pill-btn px-4 py-2.5 text-xs sm:text-sm font-medium bg-white/85 hover:bg-white text-[#2d3834] border border-white/85">
+          ? §´§Ú§ç§Ú§Û §Ù§Ó§å§Ü: §Ó§í§Ü§Ý
+        </button>
+      </div>
+    </header>
+
+    <!-- 2. §¡§ß§Ñ§Ý§Ú§ä§Ú§é§Ö§ã§Ü§Ú§Û §Ò§Ý§à§Ü ?§·§à§Ý§à§Õ§ß§à§Ö §Ù§Ö§â§Ü§Ñ§Ý§à? -->
+    <section id="coldMirrorSection" class="glass-card p-5 sm:p-7 space-y-6">
+      <div class="flex flex-col lg:flex-row lg:items-start lg:justify-between gap-4">
+        <div class="space-y-1">
+          <div class="flex flex-wrap items-center gap-2.5">
+            <h2 class="text-lg sm:text-xl font-medium text-[#2d3834]">§·§à§Ý§à§Õ§ß§à§Ö §Ù§Ö§â§Ü§Ñ§Ý§à ¡¤ §´§â§Ö§Ù§Ó§í§Û §á§ã§Ú§ç§à§Ñ§ß§Ñ§Ý§Ú§Ù §Ú §â§Ñ§Ù§Ò§à§â §á§à§Ó§Ö§Õ§Ö§ß§Ú§ñ</h2>
+            <span id="mirrorModeBadge" class="text-xs px-3 py-0.5 rounded-full bg-[#4c5b56]/15 text-[#33413c] font-medium">
+              §¡§Ó§ä§à§ß§à§Þ§ß§í§Û §Õ§Ó§Ú§Ø§à§Ü (ru)
+            </span>
+          </div>
+          <p class="text-xs sm:text-sm text-[#5d6c66] max-w-3xl leading-relaxed">
+            §³§á§à§Ü§à§Û§ß§Ñ§ñ §æ§à§â§Þ§Ñ §Ò§Ö§Ù §â§Ñ§Ù§Õ§â§Ñ§Ø§Ö§ß§Ú§ñ, §ß§à §Ò§Ö§Ù §Ý§Ö§ã§ä§Ú, §å§ä§Ö§ê§Ö§ß§Ú§Û §Ú §ã§Ô§Ý§Ñ§Ø§Ú§Ó§Ñ§ß§Ú§ñ §å§Ô§Ý§à§Ó: §â§Ñ§Ù§Ò§à§â §Þ§à§ä§Ú§Ó§à§Ó, §Ù§Ñ§ë§Ú§ä§ß§í§ç §â§Ö§Ñ§Ü§è§Ú§Û, §á§à§Ó§Ö§Õ§Ö§ß§Ú§ñ, §Ó§Ö§â§à§ñ§ä§ß§í§ç §Ú§ã§ç§à§Õ§à§Ó §Ú §Ü§à§â§â§Ö§Ü§ä§Ú§â§à§Ó§Ü§Ñ §Ü§å§â§ã§Ñ §Ó §ä§â§Ö§Ù§Ó§à§Þ §â§Ñ§ã§ã§å§Õ§Ü§Ö.
+          </p>
+        </div>
+
+        <button id="toggleMirrorApiPanelBtn" type="button" class="pill-btn px-4 py-2 text-xs font-medium bg-white/80 hover:bg-white text-[#35443f] self-start shrink-0">
+          ?? §¯§Ñ§ã§ä§â§à§Û§Ü§Ú API (§à§á§è§Ú§à§ß§Ñ§Ý§î§ß§à)
+        </button>
+      </div>
+
+      <!-- §°§á§è§Ú§à§ß§Ñ§Ý§î§ß§Ñ§ñ §á§Ñ§ß§Ö§Ý§î §Ó§ß§Ö§ê§ß§Ö§Ô§à API -->
+      <div id="mirrorApiPanel" class="hidden glass-inner p-4 space-y-3 fade-in">
+        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
+          <div>
+            <div class="text-xs font-medium text-[#2d3834]">§£§ß§Ö§ê§ß§Ú§Û API §Þ§à§Õ§Ö§Ý§Ú (§ß§Ö§à§Ò§ñ§Ù§Ñ§ä§Ö§Ý§î§ß§à)</div>
+            <p class="text-[11px] text-[#5d6c66]">
+              §±§à §å§Þ§à§Ý§é§Ñ§ß§Ú§ð §Ú§ã§á§à§Ý§î§Ù§å§Ö§ä§ã§ñ §Ó§ã§ä§â§à§Ö§ß§ß§í§Û §Ý§à§Ü§Ñ§Ý§î§ß§í§Û §á§ã§Ú§ç§à§Ñ§ß§Ñ§Ý§Ú§ä§Ú§é§Ö§ã§Ü§Ú§Û §Ú §á§à§Ó§Ö§Õ§Ö§ß§é§Ö§ã§Ü§Ú§Û §Õ§Ó§Ú§Ø§à§Ü §Ó §Ò§â§Ñ§å§Ù§Ö§â§Ö. §±§â§Ú §å§Ü§Ñ§Ù§Ñ§ß§Ú§Ú §Ü§Ý§ð§é§Ñ §Ú §ï§ß§Õ§á§à§Ú§ß§ä§Ñ §Þ§à§Ø§ß§à §á§à§Õ§Ü§Ý§ð§é§Ú§ä§î §Ó§ß§Ö§ê§ß§ð§ð §Þ§à§Õ§Ö§Ý§î.
+            </p>
+          </div>
+          <label class="inline-flex items-center gap-2 text-xs text-[#35443f] cursor-pointer">
+            <input id="mirrorUseExternalApi" type="checkbox" class="rounded accent-[#698e7e]" />
+            <span>§ª§ã§á§à§Ý§î§Ù§à§Ó§Ñ§ä§î §Ó§ß§Ö§ê§ß§Ú§Û API §á§â§Ú §â§Ñ§Ù§Ò§à§â§Ö</span>
+          </label>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-3">
+          <div>
+            <label for="mirrorApiEndpoint" class="block text-[11px] text-[#5d6c66] mb-1">Endpoint (Chat Completions)</label>
+            <input id="mirrorApiEndpoint" type="text" placeholder="https://api.openai.com/v1/chat/completions" class="soft-input w-full px-3 py-2 text-xs" />
+          </div>
+          <div>
+            <label for="mirrorApiModel" class="block text-[11px] text-[#5d6c66] mb-1">§®§à§Õ§Ö§Ý§î</label>
+            <input id="mirrorApiModel" type="text" placeholder="gpt-4o-mini" class="soft-input w-full px-3 py-2 text-xs" />
+          </div>
+          <div>
+            <label for="mirrorApiKey" class="block text-[11px] text-[#5d6c66] mb-1">API-§Ü§Ý§ð§é (§ç§â§Ñ§ß§Ú§ä§ã§ñ §ä§à§Ý§î§Ü§à §Ó §Ò§â§Ñ§å§Ù§Ö§â§Ö)</label>
+            <input id="mirrorApiKey" type="password" placeholder="sk-..." class="soft-input w-full px-3 py-2 text-xs" />
+          </div>
+        </div>
+      </div>
+
+      <!-- §±§à§Ý§ñ §Ó§Ó§à§Õ§Ñ §ã§Ú§ä§å§Ñ§è§Ú§Ú §Ú §æ§Ñ§Ü§ä§Ú§é§Ö§ã§Ü§à§Ô§à §á§à§Ó§Ö§Õ§Ö§ß§Ú§ñ -->
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+        <div class="glass-inner p-4 space-y-2.5">
+          <div class="flex items-center justify-between gap-2">
+            <label for="mirrorSituationInput" class="text-sm font-medium text-[#2d3834]">§¯§í§ß§Ö§ê§ß§ñ§ñ §Ø§Ú§Ù§ß§Ö§ß§ß§Ñ§ñ §ã§Ú§ä§å§Ñ§è§Ú§ñ §Ú §Ü§à§ß§ä§Ö§Ü§ã§ä</label>
+            <button type="button" class="mirror-sample-btn pill-btn px-2.5 py-1 text-[11px] bg-white/80 hover:bg-white text-[#4c5b56]"
+              data-sit="§¬§à§ß§æ§Ý§Ú§Ü§ä §Ú §Ù§Ñ§ä§ñ§Ø§ß§Ñ§ñ §ß§Ö§à§á§â§Ö§Õ§Ö§Ý§×§ß§ß§à§ã§ä§î §Ó §à§ä§ß§à§ê§Ö§ß§Ú§ñ§ç §Ú §â§Ñ§Ò§à§ä§Ö: §Ø§Õ§å §á§Ö§â§Ö§Þ§Ö§ß, §ß§à §à§ä§Ü§Ý§Ñ§Õ§í§Ó§Ñ§ð §á§â§ñ§Þ§à§Û §â§Ñ§Ù§Ô§à§Ó§à§â §Ú §ä§ñ§ß§å §é§å§Ø§Ú§Ö §Ù§Ñ§Õ§Ñ§é§Ú."
+              data-beh="§³§ß§Ñ§â§å§Ø§Ú §ã§à§Ô§Ý§Ñ§ê§Ñ§ð§ã§î §Ú §Õ§Ö§Ý§Ñ§ð §Ó§Ú§Õ, §é§ä§à §Ó§ã§× §ß§à§â§Þ§Ñ§Ý§î§ß§à, §Ó§ß§å§ä§â§Ú §Ü§à§á§Ú§ä§ã§ñ §â§Ñ§Ù§Õ§â§Ñ§Ø§Ö§ß§Ú§Ö; §Ó§Ö§é§Ö§â§à§Þ §å§ç§à§Ø§å §Ó §å§ã§ä§Ñ§Ý§à§ã§ä§î, §à§ä§Ü§Ý§Ñ§Õ§í§Ó§Ñ§ð §â§Ö§ê§Ö§ß§Ú§ñ §Ú §á§â§à§Ó§Ö§â§ñ§ð §â§Ö§Ñ§Ü§è§Ú§ð §Õ§â§å§Ô§Ú§ç.">
+              §±§â§Ú§Þ§Ö§â §ã§Ú§ä§å§Ñ§è§Ú§Ú
+            </button>
+          </div>
+          <textarea id="mirrorSituationInput" rows="4" placeholder="§°§á§Ú§ê§Ú§ä§Ö §Ò§Ö§Ù §á§â§Ú§Ü§â§Ñ§ã, §é§ä§à §â§Ö§Ñ§Ý§î§ß§à §á§â§à§Ú§ã§ç§à§Õ§Ú§ä §Ó §Ø§Ú§Ù§ß§Ú §ã§Ö§Û§é§Ñ§ã: §æ§Ñ§Ü§ä§í, §à§Ò§ã§ä§à§ñ§ä§Ö§Ý§î§ã§ä§Ó§Ñ, §á§à§Ó§ä§à§â§ñ§ð§ë§Ú§Û§ã§ñ §ã§è§Ö§ß§Ñ§â§Ú§Û¡­" class="soft-input w-full p-3 text-xs sm:text-sm leading-relaxed"></textarea>
+        </div>
+
+        <div class="glass-inner p-4 space-y-2.5">
+          <div class="flex items-center justify-between gap-2">
+            <label for="mirrorBehaviorInput" class="text-sm font-medium text-[#2d3834]">§£§Ñ§ê§Ö §á§à§Ó§Ö§Õ§Ö§ß§Ú§Ö §Ú §â§Ö§Ñ§Ü§è§Ú§Ú §ß§Ñ §á§â§Ñ§Ü§ä§Ú§Ü§Ö</label>
+            <button type="button" class="mirror-sample-btn pill-btn px-2.5 py-1 text-[11px] bg-white/80 hover:bg-white text-[#4c5b56]"
+              data-sit="§·§à§é§å §ã§Þ§Ö§ß§Ú§ä§î §ß§Ñ§á§â§Ñ§Ó§Ý§Ö§ß§Ú§Ö §Ú §ß§Ñ§é§Ñ§ä§î §Õ§Ö§Û§ã§ä§Ó§à§Ó§Ñ§ä§î §Ú§ß§Ñ§é§Ö, §ß§à §â§Ö§Ô§å§Ý§ñ§â§ß§à §ã§â§í§Ó§Ñ§ð§ã§î §ß§Ñ §ã§ä§Ñ§â§í§Ö §á§â§Ú§Ó§í§é§Ü§Ú §Ú §à§Ò§Ö§ë§Ñ§ß§Ú§ñ §ã§Ö§Ò§Ö."
+              data-beh="§¯§Ñ §á§à§Õ§ì§×§Þ§Ö §Ò§Ö§â§å §Þ§ß§à§Ô§à §à§Ò§ñ§Ù§Ñ§ä§Ö§Ý§î§ã§ä§Ó §Ú §Ü§à§ß§ä§â§à§Ý§Ú§â§å§ð §Õ§Ö§ä§Ñ§Ý§Ú, §Ñ §á§â§Ú §ã§á§Ñ§Õ§Ö §ã§Ú§Ý §à§ä§Ü§Ý§Ñ§Õ§í§Ó§Ñ§ð §ê§Ñ§Ô§Ú §Ú §à§á§â§Ñ§Ó§Õ§í§Ó§Ñ§ð §Ù§Ñ§Õ§Ö§â§Ø§Ü§å §Ó§ß§Ö§ê§ß§Ú§Þ§Ú §á§â§Ú§é§Ú§ß§Ñ§Þ§Ú.">
+              §±§â§Ú§Þ§Ö§â §á§à§Ó§Ö§Õ§Ö§ß§Ú§ñ
+            </button>
+          </div>
+          <textarea id="mirrorBehaviorInput" rows="4" placeholder="§¬§Ñ§Ü §Ó§í §ß§Ñ §ã§Ñ§Þ§à§Þ §Õ§Ö§Ý§Ö §á§à§ã§ä§å§á§Ñ§Ö§ä§Ö, §Ô§à§Ó§à§â§Ú§ä§Ö, §à§ä§Ü§Ý§Ñ§Õ§í§Ó§Ñ§Ö§ä§Ö, §â§Ö§Ñ§Ô§Ú§â§å§Ö§ä§Ö §ß§Ñ §à§ä§Ü§Ñ§Ù, §Õ§Ñ§Ó§Ý§Ö§ß§Ú§Ö §Ú§Ý§Ú §ß§Ö§à§á§â§Ö§Õ§Ö§Ý§×§ß§ß§à§ã§ä§î¡­" class="soft-input w-full p-3 text-xs sm:text-sm leading-relaxed"></textarea>
+        </div>
+      </div>
+
+      <div class="flex flex-wrap items-center gap-3">
+        <button id="runColdMirrorBtn" type="button" class="pill-btn px-6 py-3 text-xs sm:text-sm font-medium bg-[#4c5b56] hover:bg-[#3c4945] text-white">
+          ? §±§â§à§Ó§Ö§ã§ä§Ú §ç§à§Ý§à§Õ§ß§í§Û §â§Ñ§Ù§Ò§à§â
+        </button>
+        <button id="saveMirrorToJournalBtn" type="button" class="pill-btn px-5 py-3 text-xs sm:text-sm font-medium bg-white/85 hover:bg-white text-[#2d3834] border border-white/85">
+          §³§à§ç§â§Ñ§ß§Ú§ä§î §â§Ñ§Ù§Ò§à§â §Ó §Õ§ß§Ö§Ó§ß§Ú§Ü
+        </button>
+        <span id="mirrorLastUpdated" class="text-xs text-[#5d6c66]">§³§Ú§ß§ç§â§à§ß§Ú§Ù§Ú§â§à§Ó§Ñ§ß§à §ã §Ó§Ö§ã§Ñ§Þ§Ú, §ä§â§Ö§Ü§Ö§â§à§Þ, §­§Ú§Ý§à§Û §Ú §ª §¸§Ù§Ú§ß</span>
+      </div>
+
+      <!-- §²§Ö§Ù§å§Ý§î§ä§Ñ§ä §â§Ñ§Ù§Ò§à§â§Ñ ?§·§à§Ý§à§Õ§ß§à§Ö §Ù§Ö§â§Ü§Ñ§Ý§à? -->
+      <div id="coldMirrorOutput" class="glass-inner p-5 sm:p-6 space-y-4 fade-in">
+        <div class="flex flex-wrap items-center justify-between gap-2 border-b border-white/70 pb-3">
+          <div>
+            <span class="text-xs text-[#5d6c66]">§±§ã§Ú§ç§à§Ñ§ß§Ñ§Ý§Ú§ä§Ú§é§Ö§ã§Ü§Ú§Û §Ú §á§à§Ó§Ö§Õ§Ö§ß§é§Ö§ã§Ü§Ú§Û §Ó§í§Ó§à§Õ</span>
+            <h3 id="mirrorVerdictHeadline" class="text-lg font-medium text-[#2d3834] mt-0.5">§´§â§Ö§Ù§Ó§Ñ§ñ §à§è§Ö§ß§Ü§Ñ §á§à§Ý§à§Ø§Ö§ß§Ú§ñ §Õ§Ö§Ý</h3>
+          </div>
+          <span id="mirrorRiskBadge" class="text-xs px-3.5 py-1 rounded-full bg-white/85 text-[#35443f] font-medium">
+            §²§Ú§ã§Ü §á§Ö§â§Ö§Ü§à§ã§Ñ: §å§Þ§Ö§â§Ö§ß§ß§í§Û
+          </span>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <div class="p-4 rounded-2xl bg-white/70 space-y-1.5">
+            <div class="text-xs font-medium text-[#3c4c46]">1. §±§ã§Ú§ç§à§Ñ§ß§Ñ§Ý§Ú§Ù §Þ§à§ä§Ú§Ó§à§Ó §Ú §Ù§Ñ§ë§Ú§ä§ß§í§ç §Þ§Ö§ç§Ñ§ß§Ú§Ù§Þ§à§Ó</div>
+            <p id="mirrorPsychoText" class="text-xs sm:text-sm text-[#2d3834] leading-relaxed"></p>
+          </div>
+
+          <div class="p-4 rounded-2xl bg-white/70 space-y-1.5">
+            <div class="text-xs font-medium text-[#5f557c]">2. §²§Ñ§Ù§Ò§à§â §á§à§Ó§Ö§Õ§Ö§ß§Ú§ñ, §ê§Ü§Ñ§Ý, §ä§â§Ö§Ü§Ö§â§Ñ, §­§Ú§Ý§í §Ú §ª §¸§Ù§Ú§ß</div>
+            <p id="mirrorBehaviorCrossText" class="text-xs sm:text-sm text-[#2d3834] leading-relaxed"></p>
+          </div>
+        </div>
+
+        <div class="p-4 rounded-2xl bg-[#d3967c]/18 border border-[#d3967c]/30 space-y-1.5">
+          <div class="text-xs font-medium text-[#56382b]">3. §±§â§ñ§Þ§à§Û §á§â§à§Ô§ß§à§Ù §Ó§Ö§â§à§ñ§ä§ß§í§ç §Ú§ã§ç§à§Õ§à§Ó (§Ò§Ö§Ù §ã§Þ§ñ§Ô§é§Ö§ß§Ú§ñ)</div>
+          <p id="mirrorOutcomeForecastText" class="text-xs sm:text-sm text-[#2f2622] leading-relaxed"></p>
+        </div>
+
+        <div class="p-4 rounded-2xl bg-[#698e7e]/15 border border-[#698e7e]/30 space-y-1.5">
+          <div class="text-xs font-medium text-[#2e493d]">4. §¬§à§â§â§Ö§Ü§ä§Ú§â§à§Ó§Ü§Ñ §ß§Ñ§á§â§Ñ§Ó§Ý§Ö§ß§Ú§ñ §Ú §Ü§à§ß§Ü§â§Ö§ä§ß§í§Ö §Õ§Ö§Û§ã§ä§Ó§Ú§ñ</div>
+          <ul id="mirrorCorrectionList" class="text-xs sm:text-sm text-[#273831] space-y-1.5 list-disc list-inside leading-relaxed"></ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. §¤§à§Ý§à§ã§à§Ó§í§Ö §Ù§Ñ§Þ§Ö§ä§Ü§Ú / §ã§Þ§í§ã§Ý§à§Ó§à§Û §â§Ñ§Ù§Ò§à§â §ã§ß§à§Ó, §ã§à§Ò§í§ä§Ú§Û §Ú §ß§Ñ§ã§ä§â§à§Ö§ß§Ú§ñ -->
+    <section id="voiceAssistantSection" class="glass-card p-5 sm:p-7 space-y-6">
+      <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
+        <div class="space-y-1">
+          <div class="flex items-center gap-2.5">
+            <h2 class="text-lg sm:text-xl font-medium text-[#2d3834]">§©§Ñ§Þ§Ö§ä§Ü§Ú, §Ô§à§Ý§à§ã §Ú §ã§Þ§í§ã§Ý§à§Ó§à§Û §â§Ñ§Ù§Ò§à§â</h2>
+            <span id="voiceSupportBadge" class="text-xs px-3 py-0.5 rounded-full bg-white/80 text-[#5d6c66]">§±§â§à§Ó§Ö§â§Ü§Ñ §â§Ö§é§Ú¡­</span>
+          </div>
+          <p class="text-xs sm:text-sm text-[#5d6c66]">
+            §¯§Ñ§Õ§Ú§Ü§ä§å§Û§ä§Ö §Ô§à§Ý§à§ã§à§Þ §Ú§Ý§Ú §Ù§Ñ§á§Ú§ê§Ú§ä§Ö §Ó§â§å§é§ß§å§ð: §é§ä§à §ã§ß§Ú§Ý§à§ã§î, §é§ä§à §á§â§à§Ú§ã§ç§à§Õ§Ú§ä §ã§Ö§Û§é§Ñ§ã §Ú §Ü§Ñ§Ü§à§Ö §ß§Ñ§ã§ä§â§à§Ö§ß§Ú§Ö ¡ª §ã§Ú§ã§ä§Ö§Þ§Ñ §ã§à§Ò§Ö§â§×§ä §â§Ñ§Ù§Ò§à§â §ã §å§é§×§ä§à§Þ §á§à§Ý§Ö§Û.
+          </p>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-2.5">
+          <label for="voiceTargetSelect" class="sr-only">§¬§å§Õ§Ñ §Ù§Ñ§á§Ú§ã§í§Ó§Ñ§ä§î §Ô§à§Ý§à§ã</label>
+          <select id="voiceTargetSelect" class="soft-input px-3.5 py-2 text-xs sm:text-sm">
+            <option value="dream">§¤§à§Ý§à§ã §Ó §á§à§Ý§Ö: §³§à§ß / §é§ä§à §ã§ß§Ú§Ý§à§ã§î</option>
+            <option value="happening">§¤§à§Ý§à§ã §Ó §á§à§Ý§Ö: §¹§ä§à §á§â§à§Ú§ã§ç§à§Õ§Ú§ä §ã§Ö§Û§é§Ñ§ã</option>
+            <option value="mood">§¤§à§Ý§à§ã §Ó §á§à§Ý§Ö: §¯§Ñ§ã§ä§â§à§Ö§ß§Ú§Ö §Ú §æ§à§ß</option>
+          </select>
+
+          <label class="inline-flex items-center gap-2 px-3.5 py-2 rounded-full bg-white/75 text-xs text-[#3e4d48] cursor-pointer select-none">
+            <input id="autoAnalyzeVoiceCheckbox" type="checkbox" checked class="rounded accent-[#698e7e]" />
+            <span>§¡§Ó§ä§à§Ñ§ß§Ñ§Ý§Ú§Ù §á§à§ã§Ý§Ö §â§Ö§é§Ú</span>
+          </label>
+        </div>
+      </div>
+
+      <!-- §±§Ñ§ß§Ö§Ý§î §Þ§Ú§Ü§â§à§æ§à§ß§Ñ §Ú §á§å§Ý§î§ã§Ñ§è§Ú§Ú -->
+      <div class="glass-inner p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+        <div class="flex items-center gap-3.5">
+          <button id="micToggleBtn" type="button" class="pill-btn px-5 py-3 text-xs sm:text-sm font-medium bg-[#698e7e] hover:bg-[#587b6c] text-white flex items-center gap-2 shrink-0">
+            <span id="micIcon">??</span>
+            <span id="micBtnText">§¯§Ñ§Õ§Ú§Ü§ä§à§Ó§Ñ§ä§î §Ô§à§Ý§à§ã§à§Þ</span>
+          </button>
+
+          <div>
+            <div id="voiceStatusText" class="text-sm font-medium text-[#2d3834]">§¤§à§ä§à§Ó §Ü §Ù§Ñ§á§Ú§ã§Ú §Ô§à§Ý§à§ã§Ñ §Ú§Ý§Ú §â§å§é§ß§à§Þ§å §Ó§Ó§à§Õ§å</div>
+            <div id="voiceInterimPreview" class="text-xs text-[#5d6c66] mt-0.5 min-h-[1rem]">
+              §²§Ñ§ã§á§à§Ù§ß§Ñ§Ó§Ñ§ß§Ú§Ö §â§Ö§é§Ú (ru-RU). §¦§ã§Ý§Ú §Þ§Ú§Ü§â§à§æ§à§ß §ß§Ö§Õ§à§ã§ä§å§á§Ö§ß, §Ó§Ó§Ö§Õ§Ú§ä§Ö §ä§Ö§Ü§ã§ä §Ó§â§å§é§ß§å§ð §ß§Ú§Ø§Ö.
+            </div>
+          </div>
+        </div>
+
+        <div id="voiceVisualizer" class="flex items-center justify-center gap-1.5 h-9 px-4 rounded-2xl bg-white/75 self-start sm:self-center" aria-hidden="true">
+          <span class="voice-wave-bar"></span>
+          <span class="voice-wave-bar"></span>
+          <span class="voice-wave-bar"></span>
+          <span class="voice-wave-bar"></span>
+          <span class="voice-wave-bar"></span>
+          <span class="voice-wave-bar"></span>
+          <span class="voice-wave-bar"></span>
+        </div>
+      </div>
+
+      <!-- §´§â§Ú §á§à§Ý§ñ §Ù§Ñ§Þ§Ö§ä§à§Ü -->
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-4">
+        <div class="glass-inner p-4 flex flex-col justify-between space-y-2.5">
+          <div class="flex items-center justify-between gap-2">
+            <label for="dreamInput" class="text-sm font-medium text-[#2d3834]">? §³§à§ß / §é§ä§à §ã§ß§Ú§Ý§à§ã§î</label>
+            <button type="button" data-target="dream" class="target-mic-btn pill-btn px-2.5 py-1 text-[11px] bg-white/80 hover:bg-white text-[#4c5b56]">
+              ?? §£ §ã§à§ß
+            </button>
+          </div>
+          <textarea id="dreamInput" rows="4" placeholder="§³§Ú§Þ§Ó§à§Ý§í, §ã§ð§Ø§Ö§ä, §Ó§à§Õ§Ñ, §Õ§à§â§à§Ô§Ñ, §Õ§à§Þ, §ï§Þ§à§è§Ú§Ú §Ó§à §ã§ß§Ö¡­" class="soft-input w-full p-3 text-xs sm:text-sm leading-relaxed"></textarea>
+          <div class="flex flex-wrap gap-1.5">
+            <button type="button" class="sample-chip pill-btn px-2.5 py-1 text-[11px] bg-white/70 hover:bg-white text-[#52605b]" data-field="dream" data-text="§³§ß§Ú§Ý§à§ã§î, §é§ä§à §Ú§Õ§å §á§à §ã§á§à§Ü§à§Û§ß§à§Û §Ó§à§Õ§Ö §Ü §ã§Ó§Ö§ä§Ý§à§Þ§å §Ò§Ö§â§Ö§Ô§å, §ã§ß§Ñ§é§Ñ§Ý§Ñ §ã§à§Þ§ß§Ö§Ó§Ñ§Ý§ã§ñ, §ß§à §ê§Ñ§Ô §ã§ä§Ñ§Ý §Ý§×§Ô§Ü§Ú§Þ">
+              §±§â§Ú§Þ§Ö§â §ã§ß§Ñ
+            </button>
+          </div>
+        </div>
+
+        <div class="glass-inner p-4 flex flex-col justify-between space-y-2.5">
+          <div class="flex items-center justify-between gap-2">
+            <label for="happeningInput" class="text-sm font-medium text-[#2d3834]">? §¹§ä§à §á§â§à§Ú§ã§ç§à§Õ§Ú§ä §ã§Ö§Û§é§Ñ§ã</label>
+            <button type="button" data-target="happening" class="target-mic-btn pill-btn px-2.5 py-1 text-[11px] bg-white/80 hover:bg-white text-[#4c5b56]">
+              ?? §£ §ã§à§Ò§í§ä§Ú§ñ
+            </button>
+          </div>
+          <textarea id="happeningInput" rows="4" placeholder="§³§à§Ò§í§ä§Ú§ñ §Õ§ß§ñ, §Ó§Ñ§Ø§ß§í§Ö §Ù§Ñ§Õ§Ñ§é§Ú, §â§Ñ§Ù§Ô§à§Ó§à§â§í, §Ó§í§Ò§à§â§í §Ú§Ý§Ú §á§Ö§â§Ö§Þ§Ö§ß§í¡­" class="soft-input w-full p-3 text-xs sm:text-sm leading-relaxed"></textarea>
+          <div class="flex flex-wrap gap-1.5">
+            <button type="button" class="sample-chip pill-btn px-2.5 py-1 text-[11px] bg-white/70 hover:bg-white text-[#52605b]" data-field="happening" data-text="§®§ß§à§Ô§à §Þ§Ö§Ý§Ü§Ú§ç §Õ§Ö§Ý §Ú §Ó§Ñ§Ø§ß§í§Û §â§Ñ§Ù§Ô§à§Ó§à§â, §ç§à§é§Ö§ä§ã§ñ §ß§Ö §ä§à§â§à§á§Ú§ä§î§ã§ñ §Ú §ã§à§ç§â§Ñ§ß§Ú§ä§î §ñ§ã§ß§à§ã§ä§î">
+              §±§â§Ú§Þ§Ö§â §ã§à§Ò§í§ä§Ú§Û
+            </button>
+          </div>
+        </div>
+
+        <div class="glass-inner p-4 flex flex-col justify-between space-y-2.5">
+          <div class="flex items-center justify-between gap-2">
+            <label for="moodInput" class="text-sm font-medium text-[#2d3834]">?? §¯§Ñ§ã§ä§â§à§Ö§ß§Ú§Ö §Ú §Ó§ß§å§ä§â§Ö§ß§ß§Ú§Û §æ§à§ß</label>
+            <button type="button" data-target="mood" class="target-mic-btn pill-btn px-2.5 py-1 text-[11px] bg-white/80 hover:bg-white text-[#4c5b56]">
+              ?? §£ §ß§Ñ§ã§ä§â§à§Ö§ß§Ú§Ö
+            </button>
+          </div>
+          <textarea id="moodInput" rows="4" placeholder="§³§á§à§Ü§à§Û§ã§ä§Ó§Ú§Ö, §Ý§×§Ô§Ü§Ñ§ñ §å§ã§ä§Ñ§Ý§à§ã§ä§î, §ä§â§Ö§Ó§à§Ô§Ñ, §á§à§Õ§ì§×§Þ, §â§Ñ§Ù§Õ§â§Ñ§Ø§Ö§ß§Ú§Ö¡­" class="soft-input w-full p-3 text-xs sm:text-sm leading-relaxed"></textarea>
+          <div class="flex flex-wrap gap-1.5">
+            <button type="button" class="mood-chip pill-btn px-2.5 py-1 text-[11px] bg-white/75 hover:bg-white text-[#465650]" data-mood="§³§á§à§Ü§à§Û§ß§à§Ö §Ú §â§à§Ó§ß§à§Ö §ß§Ñ§ã§ä§â§à§Ö§ß§Ú§Ö">
+              §³§á§à§Ü§à§Û§ã§ä§Ó§Ú§Ö
+            </button>
+            <button type="button" class="mood-chip pill-btn px-2.5 py-1 text-[11px] bg-white/75 hover:bg-white text-[#465650]" data-mood="§­§×§Ô§Ü§Ñ§ñ §å§ã§ä§Ñ§Ý§à§ã§ä§î, §ç§à§é§Ö§ä§ã§ñ §Ò§Ö§â§Ö§Ø§ß§à§ã§ä§Ú">
+              §µ§ã§ä§Ñ§Ý§à§ã§ä§î
+            </button>
+            <button type="button" class="mood-chip pill-btn px-2.5 py-1 text-[11px] bg-white/75 hover:bg-white text-[#465650]" data-mood="§¯§Ö§Ò§à§Ý§î§ê§Ñ§ñ §ä§â§Ö§Ó§à§Ô§Ñ §Ú §Ó§ß§å§ä§â§Ö§ß§ß§Ú§Û §á§à§Ú§ã§Ü §à§á§à§â§í">
+              §´§â§Ö§Ó§à§Ô§Ñ
+            </button>
+            <button type="button" class="mood-chip pill-btn px-2.5 py-1 text-[11px] bg-white/75 hover:bg-white text-[#465650]" data-mood="§´§×§á§Ý§í§Û §á§à§Õ§ì§×§Þ §Ú §Ø§Ú§Ó§à§Û §Ú§ß§ä§Ö§â§Ö§ã">
+              §±§à§Õ§ì§×§Þ
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <div class="flex flex-wrap items-center gap-3">
+        <button id="analyzeAssistantBtn" type="button" class="pill-btn px-6 py-3 text-xs sm:text-sm font-medium bg-[#698e7e] hover:bg-[#587b6c] text-white">
+          ? §³§Õ§Ö§Ý§Ñ§ä§î §Ñ§ß§Ñ§Ý§Ú§Ù §Ú §Ó§í§Ó§à§Õ
+        </button>
+        <button id="saveAssistantToJournalBtn" type="button" class="pill-btn px-5 py-3 text-xs sm:text-sm font-medium bg-white/85 hover:bg-white text-[#2d3834] border border-white/85">
+          §³§à§ç§â§Ñ§ß§Ú§ä§î §â§Ñ§Ù§Ò§à§â §Ó §Õ§ß§Ö§Ó§ß§Ú§Ü
+        </button>
+        <button id="clearAssistantInputsBtn" type="button" class="pill-btn px-4 py-3 text-xs sm:text-sm bg-white/60 hover:bg-white/85 text-[#5d6c66]">
+          §°§é§Ú§ã§ä§Ú§ä§î §Ù§Ñ§á§Ú§ã§Ú
+        </button>
+      </div>
+
+      <!-- §²§Ö§Ù§å§Ý§î§ä§Ñ§ä §Ñ§ß§Ñ§Ý§Ú§Ù§Ñ §Ù§Ñ§Þ§Ö§ä§à§Ü -->
+      <div id="assistantAnalysisResult" class="glass-inner p-5 sm:p-6 space-y-4 fade-in">
+        <div class="flex flex-wrap items-center justify-between gap-2 border-b border-white/70 pb-3">
+          <div>
+            <span class="text-xs text-[#5d6c66]">§³§Þ§í§ã§Ý§à§Ó§à§Û §â§Ñ§Ù§Ò§à§â §Ù§Ñ§Þ§Ö§ä§à§Ü</span>
+            <h3 id="analysisHeadline" class="text-lg font-medium text-[#2d3834] mt-0.5">§³§à§ß§Ñ§ã§ä§â§à§Û§Ü§Ñ §ã§ß§Ñ, §ã§à§Ò§í§ä§Ú§Û §Ú §ß§Ñ§ã§ä§â§à§Ö§ß§Ú§ñ</h3>
+          </div>
+          <span id="analysisTonePill" class="text-xs px-3.5 py-1 rounded-full bg-white/85 text-[#495853]">
+            §´§à§ß: §²§à§Ó§ß§í§Û
+          </span>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <div class="p-4 rounded-2xl bg-white/65 space-y-1.5">
+            <div class="text-xs font-medium text-[#537466]">§²§Ñ§Ù§Ò§à§â §ã§ß§Ñ §Ú §à§Ò§â§Ñ§Ù§à§Ó</div>
+            <p id="analysisDreamText" class="text-xs sm:text-sm text-[#35443f] leading-relaxed"></p>
+          </div>
+          <div class="p-4 rounded-2xl bg-white/65 space-y-1.5">
+            <div class="text-xs font-medium text-[#786a9c]">§²§Ñ§Ù§Ò§à§â §ä§Ö§Ü§å§ë§Ö§Ô§à §Þ§à§Þ§Ö§ß§ä§Ñ §Ú §ß§Ñ§ã§ä§â§à§Ö§ß§Ú§ñ</div>
+            <p id="analysisSituationMoodText" class="text-xs sm:text-sm text-[#35443f] leading-relaxed"></p>
+          </div>
+        </div>
+
+        <div class="p-4 rounded-2xl bg-white/75 space-y-1.5">
+          <div class="text-xs font-medium text-[#425f52]">§ª§ä§à§Ô§à§Ó§í§Û §Ó§í§Ó§à§Õ (§ã §å§é§×§ä§à§Þ §Ó§Ö§ã§à§Ó, §­§Ú§Ý§í §Ú §ª §¸§Ù§Ú§ß)</div>
+          <p id="analysisConclusionText" class="text-sm text-[#2d3834] leading-relaxed font-medium"></p>
+          <p id="analysisFieldCrossText" class="text-xs text-[#5d6c66] leading-relaxed"></p>
+        </div>
+
+        <div class="p-4 rounded-2xl bg-[#698e7e]/12 space-y-1.5">
+          <div class="text-xs font-medium text-[#3b594c]">§±§â§Ñ§Ü§ä§Ú§é§Ö§ã§Ü§Ú§Ö §ê§Ñ§Ô§Ú §Õ§Ñ§Ý§î§ê§Ö</div>
+          <ul id="analysisNextStepsList" class="text-xs sm:text-sm text-[#2f423a] space-y-1 list-disc list-inside leading-relaxed"></ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. §±§â§à§æ§Ú§Ý§î §á§à§Ý§î§Ù§à§Ó§Ñ§ä§Ö§Ý§ñ + §±§à§Õ§Ü§Ý§ð§é§Ö§ß§Ú§Ö §æ§Ú§ä§ß§Ö§ã-§ä§â§Ö§Ü§Ö§â§à§Ó -->
+    <section class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+
+      <!-- §±§â§à§æ§Ú§Ý§î §Ú §â§Ú§ä§Þ§í §Õ§ß§ñ -->
+      <div class="glass-card p-5 sm:p-6 lg:col-span-7 space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <h2 class="text-lg font-medium text-[#2d3834]">§±§â§à§æ§Ú§Ý§î §Ú §â§Ú§ä§Þ§í §Õ§ß§ñ</h2>
+            <p class="text-xs text-[#5d6c66]">§ª§Þ§ñ, §Õ§Ñ§ä§Ñ/§Ó§â§Ö§Þ§ñ/§Þ§Ö§ã§ä§à §â§à§Ø§Õ§Ö§ß§Ú§ñ, 3¨C5 §è§Ö§ß§ß§à§ã§ä§Ö§Û, §Ý§Ú§é§ß§à§Ö §é§Ú§ã§Ý§à §Õ§ß§ñ §Ú §á§â§Ú§â§à§Õ§ß§í§Û §è§Ú§Ü§Ý</p>
+          </div>
+          <span class="text-xs px-3 py-1 rounded-full bg-[#698e7e]/15 text-[#425f52]">§³§à§ç§â§Ñ§ß§ñ§Ö§ä§ã§ñ §Ý§à§Ü§Ñ§Ý§î§ß§à</span>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+          <div>
+            <label for="profileName" class="block text-xs text-[#55645f] mb-1.5">§ª§Þ§ñ</label>
+            <input id="profileName" type="text" placeholder="§¯§Ñ§á§â§Ú§Þ§Ö§â, §¡§Ý§Ö§Ü§ã§Ñ§ß§Õ§â" class="soft-input w-full px-3.5 py-2.5 text-sm" />
+          </div>
+          <div>
+            <label for="profileBirthDate" class="block text-xs text-[#55645f] mb-1.5">§¥§Ñ§ä§Ñ §â§à§Ø§Õ§Ö§ß§Ú§ñ</label>
+            <input id="profileBirthDate" type="date" class="soft-input w-full px-3.5 py-2.5 text-sm" />
+          </div>
+          <div>
+            <label for="profileBirthTime" class="block text-xs text-[#55645f] mb-1.5">§£§â§Ö§Þ§ñ §â§à§Ø§Õ§Ö§ß§Ú§ñ</label>
+            <input id="profileBirthTime" type="time" class="soft-input w-full px-3.5 py-2.5 text-sm" />
+          </div>
+          <div>
+            <label for="profileBirthPlace" class="block text-xs text-[#55645f] mb-1.5">§®§Ö§ã§ä§à §â§à§Ø§Õ§Ö§ß§Ú§ñ</label>
+            <input id="profileBirthPlace" type="text" placeholder="§¯§Ñ§á§â§Ú§Þ§Ö§â, §®§à§ã§Ü§Ó§Ñ" class="soft-input w-full px-3.5 py-2.5 text-sm" />
+          </div>
+        </div>
+
+        <div class="space-y-2">
+          <div class="flex items-center justify-between">
+            <label class="text-xs text-[#55645f]">§¤§Ý§Ñ§Ó§ß§í§Ö §è§Ö§ß§ß§à§ã§ä§Ú (§à§ä 3 §Õ§à 5 §à§á§à§â)</label>
+            <span id="valuesCounter" class="text-xs text-[#5d6c66]">§£§í§Ò§â§Ñ§ß§à: 3</span>
+          </div>
+          <div id="valuesChips" class="flex flex-wrap gap-2"></div>
+        </div>
+
+        <div class="glass-inner p-3.5 grid grid-cols-2 sm:grid-cols-4 gap-3 text-center">
+          <div>
+            <div class="text-[11px] text-[#5d6c66]">§­§Ú§é§ß§à§Ö §é§Ú§ã§Ý§à §Õ§ß§ñ</div>
+            <div id="rhythmPersonalNum" class="text-base font-medium text-[#2d3834] mt-0.5">¡ª</div>
+          </div>
+          <div>
+            <div class="text-[11px] text-[#5d6c66]">§­§å§ß§ß§í§Û §â§Ú§ä§Þ</div>
+            <div id="rhythmMoon" class="text-xs sm:text-sm font-medium text-[#2d3834] mt-0.5">¡ª</div>
+          </div>
+          <div>
+            <div class="text-[11px] text-[#5d6c66]">§£§â§Ö§Þ§ñ §ã§å§ä§à§Ü</div>
+            <div id="rhythmDaypart" class="text-xs sm:text-sm font-medium text-[#2d3834] mt-0.5">¡ª</div>
+          </div>
+          <div>
+            <div class="text-[11px] text-[#5d6c66]">§³§à§Ô§Ý§Ñ§ã§à§Ó§Ñ§ß§ß§à§ã§ä§î</div>
+            <div id="rhythmAlignment" class="text-base font-medium text-[#537466] mt-0.5">¡ª</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- §±§à§Õ§Ü§Ý§ð§é§Ö§ß§Ú§Ö §æ§Ú§ä§ß§Ö§ã-§ä§â§Ö§Ü§Ö§â§à§Ó -->
+      <div class="glass-card p-5 sm:p-6 lg:col-span-5 flex flex-col justify-between space-y-4">
+        <div class="space-y-3.5">
+          <div class="flex items-center justify-between gap-2">
+            <div>
+              <h2 class="text-lg font-medium text-[#2d3834]">§¶§Ú§ä§ß§Ö§ã-§ä§â§Ö§Ü§Ö§â §Ú §Ò§Ú§à§Þ§Ö§ä§â§Ú§ñ</h2>
+              <p class="text-xs text-[#5d6c66]">Xiaomi Smart Band, Redmi Watch, Amazfit §Ú §Õ§â.</p>
+            </div>
+            <span id="trackerStatusBadge" class="text-xs px-3 py-1 rounded-full bg-white/80 text-[#5d6c66]">
+              §¯§Ö §á§à§Õ§Ü§Ý§ð§é§×§ß
+            </span>
+          </div>
+
+          <div>
+            <label for="trackerDeviceSelect" class="block text-xs text-[#55645f] mb-1.5">§µ§ã§ä§â§à§Û§ã§ä§Ó§à</label>
+            <select id="trackerDeviceSelect" class="soft-input w-full px-3.5 py-2.5 text-sm">
+              <option value="Xiaomi Smart Band / Mi Band">Xiaomi Smart Band / Mi Band</option>
+              <option value="Redmi Watch">Redmi Watch</option>
+              <option value="Amazfit">Amazfit</option>
+              <option value="§¥§â§å§Ô§à§Û §Ò§â§Ñ§ã§Ý§Ö§ä Android">§¥§â§å§Ô§à§Û §Ò§â§Ñ§ã§Ý§Ö§ä Android</option>
+            </select>
+          </div>
+
+          <div class="glass-inner p-3.5 grid grid-cols-2 gap-3">
+            <div class="text-center p-1.5">
+              <div class="text-[11px] text-[#5d6c66]">§³§à§ß</div>
+              <div id="trackerSleepVal" class="text-sm font-medium text-[#2d3834] mt-0.5">¡ª</div>
+            </div>
+            <div class="text-center p-1.5">
+              <div class="text-[11px] text-[#5d6c66]">§±§å§Ý§î§ã §á§à§Ü§à§ñ</div>
+              <div id="trackerPulseVal" class="text-sm font-medium text-[#2d3834] mt-0.5">¡ª</div>
+            </div>
+            <div class="text-center p-1.5">
+              <div class="text-[11px] text-[#5d6c66]">§£§à§ã§ã§ä§Ñ§ß§à§Ó§Ý§Ö§ß§Ú§Ö</div>
+              <div id="trackerRecoveryVal" class="text-sm font-medium text-[#2d3834] mt-0.5">¡ª</div>
+            </div>
+            <div class="text-center p-1.5">
+              <div class="text-[11px] text-[#5d6c66]">§¡§Ü§ä§Ú§Ó§ß§à§ã§ä§î</div>
+              <div id="trackerActivityVal" class="text-sm font-medium text-[#2d3834] mt-0.5">¡ª</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="flex flex-col sm:flex-row gap-2.5 pt-1">
+          <button id="requestTrackerBtn" type="button" class="pill-btn flex-1 py-2.5 px-4 text-xs sm:text-sm font-medium bg-[#698e7e] hover:bg-[#587b6c] text-white">
+            §±§à§Õ§Ü§Ý§ð§é§Ú§ä§î §ä§â§Ö§Ü§Ö§â
+          </button>
+          <button id="demoSyncTrackerBtn" type="button" class="pill-btn py-2.5 px-4 text-xs sm:text-sm font-medium bg-white/85 hover:bg-white text-[#35443f]">
+            §¥§Ö§Þ§à-§ã§Ú§ß§ç§â§à§ß§Ú§Ù§Ñ§è§Ú§ñ
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. §º§Ü§Ñ§Ý§í ?§Ó§Ö§ã§à§Ó-§Ü§Ñ§é§Ö§Ý§Ö§Û?, §ñ§ã§ß§à§ã§ä§î/§ï§ß§Ö§â§Ô§Ú§ñ §Ú §ß§Ñ§Þ§Ö§â§Ö§ß§Ú§Ö -->
+    <section class="glass-card p-5 sm:p-7 space-y-6">
+      <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+        <div>
+          <h2 class="text-lg sm:text-xl font-medium text-[#2d3834]">?§£§Ö§ã§í-§Ü§Ñ§é§Ö§Ý§Ú? §Ú §ß§Ñ§Þ§Ö§â§Ö§ß§Ú§Ö</h2>
+          <p class="text-xs sm:text-sm text-[#5d6c66]">
+            §¨§Ú§Ó§à§Ö §Ü§à§â§à§Þ§í§ã§Ý§à §á§à§Ü§Ñ§Ù§í§Ó§Ñ§Ö§ä §ä§Ö§Ü§å§ë§Ú§Û §Ò§Ñ§Ý§Ñ§ß§ã §Þ§Ö§Ø§Õ§å §á§â§à§ä§Ú§Ó§à§á§à§Ý§à§Ø§ß§í§Þ§Ú §ã§Ú§Ý§Ñ§Þ§Ú §Ú §å§â§à§Ó§Ö§ß§î §ñ§ã§ß§à§ã§ä§Ú.
+          </p>
+        </div>
+
+        <div class="glass-inner px-5 py-3 flex items-center gap-4 self-start sm:self-auto">
+          <div class="w-28 h-12 flex items-center justify-center">
+            <svg viewBox="0 0 140 64" class="w-full h-full overflow-visible" aria-label="§¬§à§â§à§Þ§í§ã§Ý§à §Ó§Ö§ã§à§Ó-§Ü§Ñ§é§Ö§Ý§Ö§Û">
+              <polygon points="70,34 61,56 79,56" fill="rgba(105, 142, 126, 0.35)" />
+              <circle cx="70" cy="33" r="4" fill="#698e7e" />
+              <g id="seesawGroup" class="seesaw-beam">
+                <line x1="16" y1="33" x2="124" y2="33" stroke="#526a60" stroke-width="3.5" stroke-linecap="round" />
+                <circle cx="18" cy="27" r="6" fill="rgba(211, 150, 124, 0.85)" />
+                <circle cx="122" cy="27" r="6" fill="rgba(136, 126, 178, 0.85)" />
+              </g>
+            </svg>
+          </div>
+          <div>
+            <div class="text-[11px] text-[#5d6c66]">§²§Ñ§Ó§ß§à§Ó§Ö§ã§Ú§Ö</div>
+            <div id="balancePercentView" class="text-lg font-medium text-[#2d3834]">82%</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+        <div class="lg:col-span-7 space-y-4">
+          <div class="glass-inner p-4">
+            <div class="flex justify-between items-center text-xs sm:text-sm mb-2">
+              <span class="font-medium text-[#495853]">§ª§Þ§á§å§Ý§î§ã</span>
+              <span id="labelScale1" class="text-xs px-3 py-0.5 rounded-full bg-white/80 text-[#52605b]">§²§Ñ§Ó§ß§à§Ó§Ö§ã§Ú§Ö (0)</span>
+              <span class="font-medium text-[#495853]">§°§ã§à§Ù§ß§Ñ§ß§ß§à§ã§ä§î</span>
+            </div>
+            <input id="scaleImpulse" type="range" min="-5" max="5" value="0" class="calm-slider" />
+          </div>
+
+          <div class="glass-inner p-4">
+            <div class="flex justify-between items-center text-xs sm:text-sm mb-2">
+              <span class="font-medium text-[#495853]">§¨§×§ã§ä§Ü§Ú§Û §Ü§à§ß§ä§â§à§Ý§î</span>
+              <span id="labelScale2" class="text-xs px-3 py-0.5 rounded-full bg-white/80 text-[#52605b]">§²§Ñ§Ó§ß§à§Ó§Ö§ã§Ú§Ö (0)</span>
+              <span class="font-medium text-[#495853]">§¥§à§Ó§Ö§â§Ú§Ö</span>
+            </div>
+            <input id="scaleControl" type="range" min="-5" max="5" value="0" class="calm-slider" />
+          </div>
+
+          <div class="glass-inner p-4">
+            <div class="flex justify-between items-center text-xs sm:text-sm mb-2">
+              <span class="font-medium text-[#495853]">§°§ä§Õ§Ñ§é§Ñ</span>
+              <span id="labelScale3" class="text-xs px-3 py-0.5 rounded-full bg-white/80 text-[#52605b]">§²§Ñ§Ó§ß§à§Ó§Ö§ã§Ú§Ö (0)</span>
+              <span class="font-medium text-[#495853]">§¯§Ñ§Ü§à§á§Ý§Ö§ß§Ú§Ö §â§Ö§ã§å§â§ã§Ñ</span>
+            </div>
+            <input id="scaleResource" type="range" min="-5" max="5" value="0" class="calm-slider" />
+          </div>
+
+          <div class="glass-inner p-4">
+            <div class="flex justify-between items-center mb-2">
+              <label for="clarityEnergySlider" class="text-sm font-medium text-[#2d3834]">§Á§ã§ß§à§ã§ä§î §Ú §ï§ß§Ö§â§Ô§Ú§ñ</label>
+              <span id="clarityEnergyValue" class="text-sm font-medium text-[#537466]">6 / 10</span>
+            </div>
+            <input id="clarityEnergySlider" type="range" min="1" max="10" value="6" class="calm-slider" />
+          </div>
+        </div>
+
+        <div class="lg:col-span-5 flex flex-col justify-between space-y-4">
+          <div class="space-y-3">
+            <div class="flex items-center justify-between gap-2">
+              <label for="intentionInput" class="text-sm font-medium text-[#2d3834]">§¤§Ý§Ñ§Ó§ß§à§Ö §ß§Ñ§Þ§Ö§â§Ö§ß§Ú§Ö §Þ§à§Þ§Ö§ß§ä§Ñ</label>
+              <select id="timeframeSelect" class="soft-input px-3 py-1.5 text-xs">
+                <option value="§ß§Ñ §ã§Ö§Ô§à§Õ§ß§ñ">§¯§Ñ §ã§Ö§Ô§à§Õ§ß§ñ</option>
+                <option value="§ß§Ñ §Ò§Ý§Ú§Ø§Ñ§Û§ê§Ú§Ö §Õ§ß§Ú">§¯§Ñ §Ò§Ý§Ú§Ø§Ñ§Û§ê§Ú§Ö §Õ§ß§Ú</option>
+              </select>
+            </div>
+
+            <textarea id="intentionInput" rows="5" placeholder="§¬§Ñ§Ü§à§Ö §ß§Ñ§Þ§Ö§â§Ö§ß§Ú§Ö §Ó§í §Ù§Ñ§Õ§Ñ§×§ä§Ö §ï§ä§à§Þ§å §Õ§ß§ð §Ú§Ý§Ú §Ó§í§Ò§à§â§å?" class="soft-input w-full p-3.5 text-sm leading-relaxed"></textarea>
+
+            <div class="flex flex-wrap gap-1.5">
+              <button type="button" class="quick-intent pill-btn px-3 py-1 text-xs bg-white/75 hover:bg-white text-[#465650]" data-intent="§¥§Ö§Û§ã§ä§Ó§à§Ó§Ñ§ä§î §á§à§ã§Ý§Ö§Õ§à§Ó§Ñ§ä§Ö§Ý§î§ß§à §Ú §ã§á§à§Ü§à§Û§ß§à, §Ò§Ö§Ù §Ý§Ú§ê§ß§Ö§Û §ã§á§Ö§ê§Ü§Ú">
+                §³§á§à§Ü§à§Û§ß§í§Û §ê§Ñ§Ô
+              </button>
+              <button type="button" class="quick-intent pill-btn px-3 py-1 text-xs bg-white/75 hover:bg-white text-[#465650]" data-intent="§³§à§ç§â§Ñ§ß§ñ§ä§î §Þ§ñ§Ô§Ü§å§ð §é§Ö§ã§ä§ß§à§ã§ä§î §Ú §ä§Ö§á§Ý§à §Ó §à§Ò§ë§Ö§ß§Ú§Ú">
+                §Á§ã§ß§í§Û §Õ§Ú§Ñ§Ý§à§Ô
+              </button>
+              <button type="button" class="quick-intent pill-btn px-3 py-1 text-xs bg-white/75 hover:bg-white text-[#465650]" data-intent="§£§à§ã§ã§ä§Ñ§ß§à§Ó§Ú§ä§î §Ó§ß§å§ä§â§Ö§ß§ß§Ú§Û §â§Ö§ã§å§â§ã §Ú §Ó§Ö§â§ß§å§ä§î §Ü§à§â§à§Þ§í§ã§Ý§à §Ó §è§Ö§ß§ä§â">
+                §£§à§ã§ã§ä§Ñ§ß§à§Ó§Ý§Ö§ß§Ú§Ö
+              </button>
+            </div>
+          </div>
+
+          <div class="pt-2 flex flex-wrap gap-2.5">
+            <button id="runCompassBtn" type="button" class="pill-btn flex-1 py-3 px-5 text-sm font-medium bg-[#698e7e] hover:bg-[#587b6c] text-white">
+              §°§Ò§ß§à§Ó§Ú§ä§î §Ü§à§Þ§á§Ñ§ã
+            </button>
+            <button id="resetScalesBtn" type="button" class="pill-btn py-3 px-4 text-sm bg-white/80 hover:bg-white text-[#5d6c66]">
+              §³§Ò§â§à§ã§Ú§ä§î §ê§Ü§Ñ§Ý§í
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. §­§Ú§Ý§Ñ, §¬§ß§Ú§Ô§Ñ §á§Ö§â§Ö§Þ§Ö§ß (§ª §¸§Ù§Ú§ß) §Ú 4 §Ø§Ú§Ù§ß§Ö§ß§ß§í§Ö §ã§Ú§ä§å§Ñ§è§Ú§Ú -->
+    <section id="guidanceSection" class="space-y-6 fade-in">
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+
+        <!-- §²§Ñ§Ó§ß§à§Ó§Ö§ã§Ú§Ö §Ú §Ó§Ö§Ü§ä§à§â -->
+        <div class="glass-card p-5 sm:p-6 flex flex-col justify-between space-y-4">
+          <div class="space-y-3">
+            <div class="flex items-center justify-between">
+              <span class="text-xs text-[#5d6c66]">§£§Ö§Ü§ä§à§â §â§Ñ§Ó§ß§à§Ó§Ö§ã§Ú§ñ</span>
+              <span class="text-lg">??</span>
+            </div>
+            <h3 id="balanceHeadline" class="text-lg font-medium text-[#2d3834]">§²§Ñ§Ó§ß§à§Ó§Ö§ã§Ú§Ö</h3>
+            <p id="balanceSummaryText" class="text-xs sm:text-sm text-[#41504b] leading-relaxed"></p>
+          </div>
+          <div class="glass-inner p-3.5 text-xs text-[#4a5954] space-y-1">
+            <div><strong>§¬§à§â§â§Ö§Ü§ä§Ú§â§à§Ó§Ü§Ñ:</strong> <span id="balanceShiftText"></span></div>
+            <div><strong>§²§Ú§ä§Þ§í §Ú §ä§â§Ö§Ü§Ö§â:</strong> <span id="balanceSyncText"></span></div>
+          </div>
+        </div>
+
+        <!-- §ª§Ô§â§Ñ §­§Ú§Ý§Ñ -->
+        <div class="glass-card p-5 sm:p-6 flex flex-col justify-between space-y-4">
+          <div class="space-y-3">
+            <div class="flex items-center justify-between">
+              <span class="text-xs text-[#5d6c66]">§ª§Ô§â§Ñ §­§Ú§Ý§Ñ ¡¤ §³§à§ã§ä§à§ñ§ß§Ú§Ö</span>
+              <span class="text-lg">?</span>
+            </div>
+            <h3 id="lilaCellTitle" class="text-lg font-medium text-[#2d3834]">§¬§Ý§Ö§ä§Ü§Ñ</h3>
+            <p id="lilaLessonText" class="text-xs sm:text-sm text-[#41504b] leading-relaxed"></p>
+          </div>
+          <div class="space-y-2 text-xs">
+            <div class="p-3 rounded-2xl bg-[#698e7e]/14 text-[#324e42]">
+              <strong>¡ü §³§ä§â§Ö§Ý§Ñ:</strong> <span id="lilaArrowText"></span>
+            </div>
+            <div class="p-3 rounded-2xl bg-[#d3967c]/16 text-[#5c4135]">
+              <strong>~ §©§Þ§Ö§ñ:</strong> <span id="lilaSnakeText"></span>
+            </div>
+          </div>
+        </div>
+
+        <!-- §¬§ß§Ú§Ô§Ñ §á§Ö§â§Ö§Þ§Ö§ß (§ª §¸§Ù§Ú§ß) -->
+        <div class="glass-card p-5 sm:p-6 flex flex-col justify-between space-y-4">
+          <div class="space-y-3">
+            <div class="flex items-center justify-between">
+              <span class="text-xs text-[#5d6c66]">§¬§ß§Ú§Ô§Ñ §á§Ö§â§Ö§Þ§Ö§ß ¡¤ §ª §¸§Ù§Ú§ß</span>
+              <span id="ichingHorizonBadge" class="text-xs px-2.5 py-0.5 rounded-full bg-white/80 text-[#544c76]">§ß§Ñ §ã§Ö§Ô§à§Õ§ß§ñ</span>
+            </div>
+            <div class="flex items-center gap-4">
+              <div id="ichingLinesBox" class="w-20 shrink-0 glass-inner p-2.5 flex flex-col-reverse gap-1.5" aria-label="§¤§Ö§Ü§ã§Ñ§Ô§â§Ñ§Þ§Þ§Ñ §Ú§Ù 6 §Ý§Ú§ß§Ú§Û"></div>
+              <div>
+                <h3 id="ichingTitleText" class="text-lg font-medium text-[#2d3834]">§¤§Ö§Ü§ã§Ñ§Ô§â§Ñ§Þ§Þ§Ñ</h3>
+                <p id="ichingMoveText" class="text-xs text-[#5d6c66] mt-1 leading-relaxed"></p>
+              </div>
+            </div>
+          </div>
+          <div class="glass-inner p-3.5 text-xs text-[#41504b]">
+            <strong>§£§Ö§Ü§ä§à§â §á§Ö§â§Ö§ç§à§Õ§Ñ:</strong> <span id="ichingTacticText"></span>
+          </div>
+        </div>
+      </div>
+
+      <!-- §±§à§Õ§ã§Ü§Ñ§Ù§Ü§Ú §á§à 4 §Ø§Ú§Ù§ß§Ö§ß§ß§í§Þ §ã§Ú§ä§å§Ñ§è§Ú§ñ§Þ -->
+      <div class="glass-card p-5 sm:p-7 space-y-4">
+        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
+          <div>
+            <h2 class="text-lg sm:text-xl font-medium text-[#2d3834]">§±§à§Õ§ã§Ü§Ñ§Ù§Ü§Ú §á§à §Ø§Ú§Ù§ß§Ö§ß§ß§í§Þ §ã§Ú§ä§å§Ñ§è§Ú§ñ§Þ</h2>
+            <p id="situationsContextSub" class="text-xs sm:text-sm text-[#5d6c66]"></p>
+          </div>
+          <span id="situationsValuesPill" class="text-xs px-3.5 py-1.5 rounded-full bg-white/80 text-[#485752] self-start sm:self-auto">
+            §°§á§à§â§í: §Á§ã§ß§à§ã§ä§î, §³§á§à§Ü§à§Û§ã§ä§Ó§Ú§Ö, §¤§Ñ§â§Þ§à§ß§Ú§ñ
+          </span>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <div class="glass-inner p-4 space-y-1.5">
+            <div class="text-xs font-medium text-[#537466]">§¥§Ö§Ý§Ñ §Ú §â§Ñ§Ò§à§ä§Ñ</div>
+            <p id="tipBusiness" class="text-sm text-[#35443f] leading-relaxed"></p>
+          </div>
+          <div class="glass-inner p-4 space-y-1.5">
+            <div class="text-xs font-medium text-[#786a9c]">§°§Ò§ë§Ö§ß§Ú§Ö §Ú §à§ä§ß§à§ê§Ö§ß§Ú§ñ</div>
+            <p id="tipCommunication" class="text-sm text-[#35443f] leading-relaxed"></p>
+          </div>
+          <div class="glass-inner p-4 space-y-1.5">
+            <div class="text-xs font-medium text-[#a27a4f]">§£§í§Ò§à§â §Ú §â§Ö§ê§Ö§ß§Ú§ñ</div>
+            <p id="tipChoice" class="text-sm text-[#35443f] leading-relaxed"></p>
+          </div>
+          <div class="glass-inner p-4 space-y-1.5">
+            <div class="text-xs font-medium text-[#53717c]">§³§à§Þ§ß§Ö§ß§Ú§ñ §Ú §å§ã§ä§Ñ§Ý§à§ã§ä§î</div>
+            <p id="tipDoubts" class="text-sm text-[#35443f] leading-relaxed"></p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. §­§à§Ü§Ñ§Ý§î§ß§í§Û §Õ§ß§Ö§Ó§ß§Ú§Ü §ß§Ñ§Ò§Ý§ð§Õ§Ö§ß§Ú§Û -->
+    <section class="glass-card p-5 sm:p-6 space-y-4">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <div>
+          <h2 class="text-lg font-medium text-[#2d3834]">§¥§ß§Ö§Ó§ß§Ú§Ü §ß§Ñ§Ò§Ý§ð§Õ§Ö§ß§Ú§Û</h2>
+          <p class="text-xs text-[#5d6c66]">§³§à§ç§â§Ñ§ß§×§ß§ß§í§Ö §â§Ñ§Ù§Ò§à§â§í, §Ù§Ñ§Þ§Ö§ä§Ü§Ú §Ú §à§â§Ú§Ö§ß§ä§Ú§â§í §Ó localStorage ¡ª §Þ§à§Ø§ß§à §à§ä§Ü§â§í§ä§î §Ú§Ý§Ú §å§Õ§Ñ§Ý§Ú§ä§î §Ù§Ñ§á§Ú§ã§î</p>
+        </div>
+        <button id="clearJournalBtn" type="button" class="pill-btn px-3.5 py-1.5 text-xs bg-white/75 hover:bg-white text-[#5d6c66]">
+          §°§é§Ú§ã§ä§Ú§ä§î §Õ§ß§Ö§Ó§ß§Ú§Ü
+        </button>
+      </div>
+
+      <div id="journalList" class="space-y-3">
+        <p class="text-xs text-[#5d6c66]">§©§Ñ§á§Ú§ã§Ö§Û §á§à§Ü§Ñ §ß§Ö§ä. §¯§Ñ§Ø§Þ§Ú§ä§Ö ?§³§à§ç§â§Ñ§ß§Ú§ä§î §â§Ñ§Ù§Ò§à§â §Ó §Õ§ß§Ö§Ó§ß§Ú§Ü? §Ó §à§Õ§ß§à§Þ §Ú§Ù §Ò§Ý§à§Ü§à§Ó §Ó§í§ê§Ö.</p>
+      </div>
+    </section>
+
+  </main>
+
+  <script>
+    const STORAGE_KEYS = {
+      profile: 'kpb_v2_profile',
+      tracker: 'kpb_v2_tracker',
+      state: 'kpb_v2_state',
+      assistant: 'kpb_v2_assistant',
+      mirror: 'kpb_v3_mirror',
+      journal: 'kpb_v2_journal'
+    };
+
+    const VALUE_OPTIONS = [
+      '§Á§ã§ß§à§ã§ä§î',
+      '§³§á§à§Ü§à§Û§ã§ä§Ó§Ú§Ö',
+      '§¤§Ñ§â§Þ§à§ß§Ú§ñ',
+      '§¹§Ö§ã§ä§ß§à§ã§ä§î',
+      '§³§à§Ù§Ú§Õ§Ñ§ß§Ú§Ö',
+      '§³§Ó§à§Ò§à§Õ§Ñ',
+      '§©§Ñ§Ò§à§ä§Ñ',
+      '§µ§ã§ä§à§Û§é§Ú§Ó§à§ã§ä§î',
+      '§¢§Ö§â§Ö§Ø§ß§à§ã§ä§î'
+    ];
+
+    let activeValues = ['§Á§ã§ß§à§ã§ä§î', '§³§á§à§Ü§à§Û§ã§ä§Ó§Ú§Ö', '§¤§Ñ§â§Þ§à§ß§Ú§ñ'];
+
+    const LILA_STATES = [
+      {
+        cell: '§¬§Ý§Ö§ä§Ü§Ñ 12 ¡¤ §Á§ã§ß§à§Ö §²§Ñ§Ù§Ý§Ú§é§Ö§ß§Ú§Ö',
+        lesson: '§³§á§à§Ü§à§Û§ß§í§Û §Ó§Ù§Ô§Ý§ñ§Õ §ß§Ñ §ã§å§ä§î §Þ§à§Þ§Ö§ß§ä§Ñ §Ò§Ö§Ù §Ý§Ú§ê§ß§Ú§ç §Õ§à§Ô§Ñ§Õ§à§Ü §Ú §Ó§ß§å§ä§â§Ö§ß§ß§Ö§Ô§à §ê§å§Þ§Ñ.',
+        arrow: '§±§à§ã§Ý§Ö§Õ§à§Ó§Ñ§ä§Ö§Ý§î§ß§í§Û §ê§Ñ§Ô §ß§Ñ §à§ã§ß§à§Ó§Ö §æ§Ñ§Ü§ä§à§Ó §Ú §Ó§ß§å§ä§â§Ö§ß§ß§Ö§Û §ä§Ú§ê§Ú§ß§í.',
+        snake: '§±§à§ã§á§Ö§ê§ß§í§Ö §Ó§í§Ó§à§Õ§í §Ú §â§Ö§Ù§Ü§Ú§Ö §â§Ö§Ñ§Ü§è§Ú§Ú §ß§Ñ §æ§à§ß§Ö §å§ã§ä§Ñ§Ý§à§ã§ä§Ú.'
+      },
+      {
+        cell: '§¬§Ý§Ö§ä§Ü§Ñ 23 ¡¤ §±§â§à§ã§ä§â§Ñ§ß§ã§ä§Ó§à §´§Ú§ê§Ú§ß§í',
+        lesson: '§±§Ñ§å§Ù§Ñ, §Ó §Ü§à§ä§à§â§à§Û §ã§ä§Ñ§ß§à§Ó§Ú§ä§ã§ñ §ã§Ý§í§ê§Ö§ß §ã§à§Ò§ã§ä§Ó§Ö§ß§ß§í§Û §ä§Ú§ç§Ú§Û §à§â§Ú§Ö§ß§ä§Ú§â.',
+        arrow: '§¬§à§â§à§ä§Ü§Ñ§ñ §à§ã§ä§Ñ§ß§à§Ó§Ü§Ñ §á§Ö§â§Ö§Õ §à§ä§Ó§Ö§ä§à§Þ §Ú §Ó§ß§Ú§Þ§Ñ§ä§Ö§Ý§î§ß§à§Ö §ã§Ý§å§ê§Ñ§ß§Ú§Ö.',
+        snake: '§³§ä§â§Ö§Þ§Ý§Ö§ß§Ú§Ö §Ó§ã§× §â§Ö§ê§Ú§ä§î §ß§Ö§Þ§Ö§Õ§Ý§Ö§ß§ß§à, §ß§Ö §Õ§Ñ§Ó §ã§Ú§ä§å§Ñ§è§Ú§Ú §ã§à§Ù§â§Ö§ä§î.'
+      },
+      {
+        cell: '§¬§Ý§Ö§ä§Ü§Ñ 34 ¡¤ §²§Ñ§Ó§ß§à§Ó§Ö§ã§Ú§Ö §±§à§ä§à§Ü§à§Ó',
+        lesson: '§³§â§Ö§Õ§Ú§ß§ß§í§Û §á§å§ä§î §Þ§Ö§Ø§Õ§å §å§ã§Ú§Ý§Ú§Ö§Þ §Ú §á§â§Ú§ß§ñ§ä§Ú§Ö§Þ, §Ô§Õ§Ö §Õ§Ó§Ú§Ø§Ö§ß§Ú§Ö §Ú§Õ§×§ä §Ò§Ö§Ù §ß§Ñ§Õ§â§í§Ó§Ñ.',
+        arrow: '§³§à§Ô§Ý§Ñ§ã§à§Ó§Ñ§ß§Ú§Ö §ä§Ö§Þ§á§Ñ §Õ§Ö§Ý §ã §â§Ö§Ñ§Ý§î§ß§í§Þ §å§â§à§Ó§ß§Ö§Þ §ï§ß§Ö§â§Ô§Ú§Ú §Ú §ã§ß§Ñ.',
+        snake: '§¬§Ñ§é§Ö§Ý§Ú §à§ä §Ø§×§ã§ä§Ü§à§Ô§à §Ü§à§ß§ä§â§à§Ý§ñ §Ü §á§à§Ý§ß§à§Þ§å §Ú§ã§ä§à§ë§Ö§ß§Ú§ð.'
+      },
+      {
+        cell: '§¬§Ý§Ö§ä§Ü§Ñ 45 ¡¤ §¸§Ö§Ý§î§ß§à§Ö §¯§Ñ§Þ§Ö§â§Ö§ß§Ú§Ö',
+        lesson: '§³§à§Ô§Ý§Ñ§ã§Ú§Ö §Þ§Ö§Ø§Õ§å §ä§Ö§Þ, §é§ä§à §Ó§í §Õ§Ö§Ý§Ñ§Ö§ä§Ö, §Ú §ä§Ö§Þ, §é§ä§à §Õ§Ö§Û§ã§ä§Ó§Ú§ä§Ö§Ý§î§ß§à §Ó§Ñ§Ø§ß§à.',
+        arrow: '§±§â§à§ã§ä§à§Û §Ú §é§Ö§ã§ä§ß§í§Û §ê§Ñ§Ô, §ã§à§Ó§á§Ñ§Õ§Ñ§ð§ë§Ú§Û §ã §Ó§í§Ò§â§Ñ§ß§ß§í§Þ§Ú §è§Ö§ß§ß§à§ã§ä§ñ§Þ§Ú.',
+        snake: '§¥§Ö§Û§ã§ä§Ó§Ú§Ö §Ú§Ù §é§å§Ø§Ú§ç §à§Ø§Ú§Õ§Ñ§ß§Ú§Û §Ú§Ý§Ú §ã§Ü§â§í§ä§à§Ô§à §ß§Ñ§á§â§ñ§Ø§Ö§ß§Ú§ñ.'
+      },
+      {
+        cell: '§¬§Ý§Ö§ä§Ü§Ñ 54 ¡¤ §£§ß§å§ä§â§Ö§ß§ß§ñ§ñ §°§á§à§â§Ñ',
+        lesson: '§µ§ã§ä§à§Û§é§Ú§Ó§à§ã§ä§î §Ó§ß§å§ä§â§Ú §á§Ö§â§Ö§Þ§Ö§ß, §Ü§à§Ô§Õ§Ñ §Ó§í §ç§â§Ñ§ß§Ú§ä§Ö §â§à§Ó§ß§í§Û §è§Ö§ß§ä§â.',
+        arrow: '§®§ñ§Ô§Ü§à§Ö §á§â§Ú§ß§ñ§ä§Ú§Ö §á§â§à§Ú§ã§ç§à§Õ§ñ§ë§Ö§Ô§à §Ú §Ò§Ö§â§Ö§Ø§ß§à§ã§ä§î §Ü §ã§Ö§Ò§Ö.',
+        snake: '§¸§Ö§á§Ý§ñ§ß§Ú§Ö §Ù§Ñ §ã§ä§Ñ§â§í§Ö §â§Ñ§Þ§Ü§Ú, §Ü§à§Ô§Õ§Ñ §Ó§â§Ö§Þ§ñ §å§Ø§Ö §Ù§à§Ó§×§ä §Ü §à§Ò§ß§à§Ó§Ý§Ö§ß§Ú§ð.'
+      },
+      {
+        cell: '§¬§Ý§Ö§ä§Ü§Ñ 62 ¡¤ §¨§Ú§Ó§à§Ö §±§â§Ú§ã§å§ä§ã§ä§Ó§Ú§Ö',
+        lesson: '§£§ß§Ú§Þ§Ñ§ß§Ú§Ö §Ü §à§Õ§ß§à§Þ§å §Ø§Ú§Ó§à§Þ§å §Þ§à§Þ§Ö§ß§ä§å §Ó§Þ§Ö§ã§ä§à §â§Ñ§ã§á§í§Ý§Ö§ß§Ú§ñ §á§à §Þ§Ö§Ý§à§é§Ñ§Þ.',
+        arrow: '§³§à§ã§â§Ö§Õ§à§ä§à§é§Ö§ß§ß§à§ã§ä§î §ß§Ñ §à§Õ§ß§à§Þ §Ü§Ñ§é§Ö§ã§ä§Ó§Ö §Ú§Ý§Ú §Õ§Ö§Ý§Ö §Ó §Õ§Ñ§ß§ß§í§Û §é§Ñ§ã.',
+        snake: '§²§Ñ§Ù§Ò§â§à§ã §Ó§ß§Ú§Þ§Ñ§ß§Ú§ñ §Ú §á§à§ä§Ö§â§ñ §Ô§Ý§Ñ§Ó§ß§à§Ô§à §Ó§Ö§Ü§ä§à§â§Ñ.'
+      }
+    ];
+
+    const ICHING_CARDS = [
+      {
+        title: '§¤§Ö§Ü§ã§Ñ§Ô§â§Ñ§Þ§Þ§Ñ 11 ¡¤ §®§Ú§â §Ú §³§à§Ô§Ý§Ñ§ã§Ú§Ö',
+        lines: [1, 1, 1, 0, 0, 0],
+        move: '§±§Ö§â§Ö§ç§à§Õ §Ü §à§ä§Ü§â§í§ä§à§Þ§å §à§Ò§Þ§Ö§ß§å §Ú §ã§à§Ô§Ý§Ñ§ã§à§Ó§Ñ§ß§ß§à§Þ§å §Õ§Ó§Ú§Ø§Ö§ß§Ú§ð §Þ§Ö§Ø§Õ§å §Ó§ß§å§ä§â§Ö§ß§ß§Ú§Þ §ß§Ñ§Þ§Ö§â§Ö§ß§Ú§Ö§Þ §Ú §ã§â§Ö§Õ§à§Û.',
+        tactic: '§¥§Ö§Û§ã§ä§Ó§å§Û§ä§Ö §Þ§ñ§Ô§Ü§à §Ú §à§ä§Ü§â§í§ä§à: §ã§Ö§Û§é§Ñ§ã §ç§à§â§à§ê§à §Õ§à§Ô§à§Ó§Ñ§â§Ú§Ó§Ñ§ä§î§ã§ñ §Ú §Ó§í§ã§ä§â§Ñ§Ú§Ó§Ñ§ä§î §ñ§ã§ß§í§Ö §ã§Ó§ñ§Ù§Ú.'
+      },
+      {
+        title: '§¤§Ö§Ü§ã§Ñ§Ô§â§Ñ§Þ§Þ§Ñ 46 ¡¤ §±§Ý§Ñ§Ó§ß§í§Û §±§à§Õ§ì§×§Þ',
+        lines: [0, 1, 1, 0, 0, 0],
+        move: '§±§à§ã§ä§Ö§á§Ö§ß§ß§à§Ö, §Ö§ã§ä§Ö§ã§ä§Ó§Ö§ß§ß§à§Ö §á§â§à§Õ§Ó§Ú§Ø§Ö§ß§Ú§Ö §Ó§á§Ö§â§×§Õ §Ò§Ö§Ù §â§Ö§Ù§Ü§Ú§ç §â§í§Ó§Ü§à§Ó.',
+        tactic: '§ª§Õ§Ú§ä§Ö §ê§Ñ§Ô §Ù§Ñ §ê§Ñ§Ô§à§Þ, §à§á§Ú§â§Ñ§ñ§ã§î §ß§Ñ §å§ã§ä§à§Û§é§Ú§Ó§å§ð §á§à§ã§Ý§Ö§Õ§à§Ó§Ñ§ä§Ö§Ý§î§ß§à§ã§ä§î §Ú §ß§Ñ§Õ§×§Ø§ß§í§Ö §à§á§à§â§í.'
+      },
+      {
+        title: '§¤§Ö§Ü§ã§Ñ§Ô§â§Ñ§Þ§Þ§Ñ 5 ¡¤ §³§á§à§Ü§à§Û§ß§à§Ö §°§Ø§Ú§Õ§Ñ§ß§Ú§Ö',
+        lines: [1, 1, 1, 0, 1, 0],
+        move: '§³§à§Ù§â§Ö§Ó§Ñ§ß§Ú§Ö §ã§Ú§ä§å§Ñ§è§Ú§Ú: §Ó§ß§Ö§ê§ß§Ú§Ö §å§ã§Ý§à§Ó§Ú§ñ §Ö§ë§× §ã§Ü§Ý§Ñ§Õ§í§Ó§Ñ§ð§ä§ã§ñ, §ß§Ö §ã§ä§à§Ú§ä §ä§à§â§à§á§Ú§ä§î §ã§à§Ò§í§ä§Ú§ñ.',
+        tactic: '§¢§Ö§â§Ö§Ô§Ú§ä§Ö §ã§Ú§Ý§í, §ß§Ñ§Ó§Ö§Õ§Ú§ä§Ö §á§à§â§ñ§Õ§à§Ü §Ó §ä§Ö§Ü§å§ë§Ö§Þ §Ú §Õ§à§Ø§Õ§Ú§ä§Ö§ã§î §ñ§ã§ß§à§Ô§à §Þ§à§Þ§Ö§ß§ä§Ñ §Õ§Ý§ñ §ê§Ñ§Ô§Ñ.'
+      },
+      {
+        title: '§¤§Ö§Ü§ã§Ñ§Ô§â§Ñ§Þ§Þ§Ñ 61 ¡¤ §£§ß§å§ä§â§Ö§ß§ß§ñ§ñ §ª§ã§Ü§â§Ö§ß§ß§à§ã§ä§î',
+        lines: [1, 1, 0, 0, 1, 1],
+        move: '§±§Ö§â§Ö§ç§à§Õ §à§ä §Ó§ß§Ö§ê§ß§Ö§Ô§à §ê§å§Þ§Ñ §Ü §é§Ö§ã§ä§ß§à§ã§ä§Ú §Ú §ä§à§é§ß§à§ã§ä§Ú §ß§Ñ§Þ§Ö§â§Ö§ß§Ú§ñ.',
+        tactic: '§¤§à§Ó§à§â§Ú§ä§Ö §ã§á§à§Ü§à§Û§ß§à §Ú §á§à §ã§å§ë§Ö§ã§ä§Ó§å ¡ª §Ú§ã§Ü§â§Ö§ß§ß§à§ã§ä§î §Ò§Ö§Ù §Õ§Ñ§Ó§Ý§Ö§ß§Ú§ñ §â§Ñ§Ò§à§ä§Ñ§Ö§ä §ß§Ñ§Õ§×§Ø§ß§Ö§Ö §Ó§ã§Ö§Ô§à.'
+      },
+      {
+        title: '§¤§Ö§Ü§ã§Ñ§Ô§â§Ñ§Þ§Þ§Ñ 52 ¡¤ §³§à§ã§â§Ö§Õ§à§ä§à§é§Ö§ß§ß§í§Û §±§à§Ü§à§Û',
+        lines: [0, 0, 1, 0, 0, 1],
+        move: '§©§Ñ§Þ§Ö§Õ§Ý§Ö§ß§Ú§Ö §â§Ñ§Õ§Ú §Ó§à§Ù§Ó§â§Ñ§ë§Ö§ß§Ú§ñ §Ó §â§Ñ§Ó§ß§à§Ó§Ö§ã§Ú§Ö §Ú §ñ§ã§ß§à§ã§ä§î §Ó§à§ã§á§â§Ú§ñ§ä§Ú§ñ.',
+        tactic: '§µ§Ò§Ñ§Ó§î§ä§Ö §Ý§Ú§ê§ß§ð§ð §ã§å§Ö§ä§å, §Õ§Ñ§Û§ä§Ö §ã§Ö§Ò§Ö §ä§Ú§ê§Ú§ß§å §Ú §Ó§à§ã§ã§ä§Ñ§ß§à§Ó§Ú§ä§Ö §Ó§ß§å§ä§â§Ö§ß§ß§Ú§Û §è§Ö§ß§ä§â.'
+      },
+      {
+        title: '§¤§Ö§Ü§ã§Ñ§Ô§â§Ñ§Þ§Þ§Ñ 42 ¡¤ §£§Ù§Ñ§Ú§Þ§ß§Ñ§ñ §±§à§Õ§Õ§Ö§â§Ø§Ü§Ñ',
+        lines: [1, 0, 0, 0, 1, 1],
+        move: '§¥§Ó§Ú§Ø§Ö§ß§Ú§Ö §Ü §â§à§ã§ä§å §é§Ö§â§Ö§Ù §ã§à§Ù§Ú§Õ§Ñ§ä§Ö§Ý§î§ß§í§Û §Ó§Ü§Ý§Ñ§Õ §Ú §Ò§Ö§â§Ö§Ø§ß§à§Ö §å§é§Ñ§ã§ä§Ú§Ö.',
+        tactic: '§£§à§á§Ý§à§ë§Ñ§Û§ä§Ö §Ù§Ñ§Õ§å§Þ§Ñ§ß§ß§à§Ö §ã§á§à§Ü§à§Û§ß§à §Ú §ë§Ö§Õ§â§à, §ã§à§ç§â§Ñ§ß§ñ§ñ §Þ§Ö§â§å §Ú §ã§à§Ò§ã§ä§Ó§Ö§ß§ß§í§Û §â§Ö§ã§å§â§ã.'
+      }
+    ];
+
+    let toastTimer = null;
+    function showToast(msg) {
+      const el = document.getElementById('softToast');
+      document.getElementById('softToastText').textContent = msg;
+      el.classList.remove('hidden');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => el.classList.add('hidden'), 3800);
+    }
+
+    document.getElementById('softToastClose').addEventListener('click', () => {
+      document.getElementById('softToast').classList.add('hidden');
+    });
+
+    function saveJson(key, value) {
+      try {
+        localStorage.setItem(key, JSON.stringify(value));
+      } catch (e) {}
+    }
+
+    function loadJson(key, fallback) {
+      try {
+        const raw = localStorage.getItem(key);
+        return raw ? JSON.parse(raw) : fallback;
+      } catch (e) {
+        return fallback;
+      }
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    function reduceDigit(n) {
+      let val = Math.abs(Math.floor(n));
+      while (val > 9) {
+        val = String(val).split('').reduce((acc, ch) => acc + Number(ch), 0);
+      }
+      return val || 9;
+    }
+
+    function getPersonalDayNumber(birthDate, name, date = new Date()) {
+      let birthSum = 4;
+      if (birthDate) {
+        const parts = birthDate.split('-').map(Number);
+        if (parts.length === 3) birthSum = parts[1] + parts[2];
+      }
+      let nameSum = 0;
+      if (name) {
+        for (const ch of name.toLowerCase()) {
+          nameSum += (ch.charCodeAt(0) % 9) + 1;
+        }
+      }
+      return reduceDigit(date.getDate() + (date.getMonth() + 1) + date.getFullYear() + birthSum + nameSum);
+    }
+
+    function getMoonAndDaypart(date = new Date()) {
+      const cycle = 29.53058867;
+      const refNewMoon = Date.UTC(2024, 0, 11, 11, 57, 0);
+      const diffDays = (date.getTime() - refNewMoon) / 86400000;
+      const age = ((diffDays % cycle) + cycle) % cycle;
+
+      let moon = '§²§Ñ§ã§ä§å§ë§Ñ§ñ §­§å§ß§Ñ';
+      if (age < 1.85) moon = '§¯§à§Ó§à§Ý§å§ß§Ú§Ö';
+      else if (age < 7.38) moon = '§²§Ñ§ã§ä§å§ë§Ñ§ñ §­§å§ß§Ñ';
+      else if (age < 9.22) moon = '§±§Ö§â§Ó§Ñ§ñ §é§Ö§ä§Ó§Ö§â§ä§î';
+      else if (age < 14.77) moon = '§±§â§Ú§Ò§í§Ó§Ñ§ð§ë§Ñ§ñ §­§å§ß§Ñ';
+      else if (age < 16.61) moon = '§±§à§Ý§ß§à§Ý§å§ß§Ú§Ö';
+      else if (age < 22.15) moon = '§µ§Ò§í§Ó§Ñ§ð§ë§Ñ§ñ §­§å§ß§Ñ';
+      else if (age < 23.99) moon = '§±§à§ã§Ý§Ö§Õ§ß§ñ§ñ §é§Ö§ä§Ó§Ö§â§ä§î';
+      else moon = '§µ§Ò§í§Ó§Ñ§ð§ë§Ñ§ñ §æ§Ñ§Ù§Ñ';
+
+      const hour = date.getHours();
+      let daypart = '§¥§Ö§ß§î';
+      if (hour >= 5 && hour < 12) daypart = '§µ§ä§â§à ¡¤ §Þ§ñ§Ô§Ü§Ú§Û §ã§ä§Ñ§â§ä';
+      else if (hour >= 12 && hour < 17) daypart = '§¥§Ö§ß§î ¡¤ §â§Ñ§Ò§à§é§Ö§Ö §â§å§ã§Ý§à';
+      else if (hour >= 17 && hour < 22) daypart = '§£§Ö§é§Ö§â ¡¤ §à§ã§Þ§í§ã§Ý§Ö§ß§Ú§Ö';
+      else daypart = '§¯§à§é§î ¡¤ §ä§Ú§ê§Ú§ß§Ñ §Ú §à§ä§Õ§í§ç';
+
+      return { moon, daypart };
+    }
+
+    function describeAxis(value, leftLabel, rightLabel) {
+      const v = Number(value);
+      if (v === 0) return '§²§Ñ§Ó§ß§à§Ó§Ö§ã§Ú§Ö (0)';
+      if (v < 0) return `${leftLabel} (${v})`;
+      return `${rightLabel} (+${v})`;
+    }
+
+    function drawHexagram(lines) {
+      const container = document.getElementById('ichingLinesBox');
+      container.innerHTML = lines.map((bit) => (
+        bit === 1
+          ? '<div class="yang-line"></div>'
+          : '<div class="yin-line"><span></span><span></span></div>'
+      )).join('');
+    }
+
+    function renderValuesChips() {
+      const box = document.getElementById('valuesChips');
+      box.innerHTML = VALUE_OPTIONS.map((item) => {
+        const isSelected = activeValues.includes(item);
+        return `
+          <button
+            type="button"
+            data-value="${item}"
+            class="val-btn pill-btn px-3.5 py-1.5 text-xs font-medium border ${
+              isSelected
+                ? 'bg-[#698e7e] text-white border-[#698e7e]'
+                : 'bg-white/75 hover:bg-white text-[#465650] border-white/80'
+            }"
+          >
+            ${item}
+          </button>
+        `;
+      }).join('');
+
+      document.getElementById('valuesCounter').textContent = `§£§í§Ò§â§Ñ§ß§à: ${activeValues.length}`;
+
+      box.querySelectorAll('.val-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const val = btn.getAttribute('data-value');
+          if (activeValues.includes(val)) {
+            if (activeValues.length <= 3) {
+              showToast('§°§ã§ä§Ñ§Ó§î§ä§Ö §Þ§Ú§ß§Ú§Þ§å§Þ 3 §Ô§Ý§Ñ§Ó§ß§í§Ö §è§Ö§ß§ß§à§ã§ä§Ú.');
+              return;
+            }
+            activeValues = activeValues.filter((x) => x !== val);
+          } else {
+            if (activeValues.length >= 5) {
+              showToast('§®§à§Ø§ß§à §Ó§í§Ò§â§Ñ§ä§î §ß§Ö §Ò§à§Ý§Ö§Ö 5 §è§Ö§ß§ß§à§ã§ä§Ö§Û.');
+              return;
+            }
+            activeValues.push(val);
+          }
+          renderValuesChips();
+          updateCompassAndAssistant(false);
+        });
+      });
+    }
+
+    function buildDreamAnalysis(dreamText) {
+      const t = dreamText.trim().toLowerCase();
+      if (!t) {
+        return '§°§á§Ú§ã§Ñ§ß§Ú§Ö §ã§ß§Ñ §á§à§Ü§Ñ §ß§Ö §Ù§Ñ§á§à§Ý§ß§Ö§ß§à. §£§í §Þ§à§Ø§Ö§ä§Ö §ß§Ñ§Õ§Ú§Ü§ä§à§Ó§Ñ§ä§î §Ô§à§Ý§à§ã§à§Þ §Ú§Ý§Ú §Ó§á§Ú§ã§Ñ§ä§î §à§Ò§â§Ñ§Ù§í §ã§ß§Ñ, §é§ä§à§Ò§í §å§Ó§Ú§Õ§Ö§ä§î §Þ§ñ§Ô§Ü§Ú§Û §ã§Þ§í§ã§Ý§à§Ó§à§Û §à§ä§Ü§Ý§Ú§Ü.';
+      }
+
+      const motifs = [];
+      if (/§Ó§à§Õ|§Þ§à§â§Ö|§â§Ö§Ü|§à§Ü§Ö§Ñ§ß|§Ó§à§Ý§ß|§Ò§Ö§â§Ö§Ô|§á§Ý§í§ä|§Õ§à§Ø§Õ/.test(t)) {
+        motifs.push('§Ó§à§Õ§ß§í§Ö §à§Ò§â§Ñ§Ù§í §Ú §ä§Ö§é§Ö§ß§Ú§Ö §à§Ò§í§é§ß§à §à§ä§â§Ñ§Ø§Ñ§ð§ä §á§à§Õ§Ó§Ú§Ø§ß§à§ã§ä§î §é§å§Ó§ã§ä§Ó §Ú §Ô§Ý§å§Ò§Ú§ß§ß§í§Û §ï§Þ§à§è§Ú§à§ß§Ñ§Ý§î§ß§í§Û §æ§à§ß');
+      }
+      if (/§Õ§à§Þ|§Ü§à§Þ§ß§Ñ§ä|§Õ§Ó§Ö§â|§à§Ü§ß|§Ý§Ö§ã§ä§ß§Ú§è|§Ô§à§â§à§Õ|§å§Ý§Ú§è|§Õ§à§â§à§Ô|§á§å§ä§î|§á§à§Ö§Ù§Õ|§Þ§Ñ§ê§Ú§ß/.test(t)) {
+        motifs.push('§á§â§à§ã§ä§â§Ñ§ß§ã§ä§Ó§à, §Õ§à§Þ §Ú §Õ§à§â§à§Ô§Ñ §Ô§à§Ó§à§â§ñ§ä §à §Ó§ß§å§ä§â§Ö§ß§ß§Ö§Þ §á§Ö§â§Ö§Þ§Ö§ë§Ö§ß§Ú§Ú, §á§à§Ú§ã§Ü§Ö §à§á§à§â§í §Ú§Ý§Ú §ã§Þ§Ö§ß§Ö §ï§ä§Ñ§á§Ñ');
+      }
+      if (/§Ý§Ö§ä|§Ó§í§ã§à|§ß§Ö§Ò|§á§à§Ý§×§ä|§ã§Ó§Ö§ä|§ã§à§Ý§ß§è|§Ý§å§ß|§Ù§Ó§×§Ù§Õ/.test(t)) {
+        motifs.push('§ã§Ó§Ö§ä §Ú §Ó§í§ã§à§ä§Ñ §ã§Ó§ñ§Ù§Ñ§ß§í §ã §â§Ñ§ã§ê§Ú§â§Ö§ß§Ú§Ö§Þ §Ó§Ù§Ô§Ý§ñ§Õ§Ñ, §Ø§Ö§Ý§Ñ§ß§Ú§Ö§Þ §ñ§ã§ß§à§ã§ä§Ú §Ú §ã§Ó§à§Ò§à§Õ§í');
+      }
+      if (/§Ú§ã§Ü§Ñ|§à§á§Ñ§Ù§Õ§í§Ó|§ä§Ö§â§ñ|§Ò§Ö§Ø|§á§â§ñ§ä|§ä§Ö§Þ§ß|§ä§å§Þ§Ñ§ß/.test(t)) {
+        motifs.push('§á§à§Ú§ã§Ü, §ä§Ö§Þ§ß§à§ä§Ñ §Ú§Ý§Ú §ã§á§Ö§ê§Ü§Ñ §é§Ñ§ã§ä§à §á§à§Õ§ã§Ó§Ö§é§Ú§Ó§Ñ§ð§ä §å§ã§ä§Ñ§Ý§à§ã§ä§î, §ß§Ö§Ù§Ñ§Ó§Ö§â§ê§×§ß§ß§í§Û §Ó§à§á§â§à§ã §Ú§Ý§Ú §á§à§ä§â§Ö§Ò§ß§à§ã§ä§î §Ó §Ò§Ö§â§Ö§Ø§ß§à§Û §á§Ñ§å§Ù§Ö');
+      }
+      if (/§Ó§ã§ä§â§Ö§é|§â§Ñ§Ù§Ô§à§Ó§à§â|§Ò§Ý§Ú§Ù§Ü|§Ý§ð§Õ|§ã§Ö§Þ|§Õ§â§å§Ô/.test(t)) {
+        motifs.push('§à§Ò§â§Ñ§Ù§í §Ý§ð§Õ§Ö§Û §Ú §Ó§ã§ä§â§Ö§é §å§Ü§Ñ§Ù§í§Ó§Ñ§ð§ä §ß§Ñ §Ø§Ú§Ó§à§Û §Õ§Ú§Ñ§Ý§à§Ô §Ú §Ù§ß§Ñ§é§Ú§Þ§í§Ö §ã§Ó§ñ§Ù§Ú §Ó §Ò§à§Õ§â§ã§ä§Ó§à§Ó§Ñ§ß§Ú§Ú');
+      }
+
+      const core = motifs.length
+        ? `§£ §ã§ß§Ö §Ù§Ñ§Þ§Ö§ä§ß§í §Ü§Ý§ð§é§Ö§Ó§í§Ö §Þ§à§ä§Ú§Ó§í: ${motifs.join('; ')}.`
+        : '§³§ð§Ø§Ö§ä §ã§ß§Ñ §ã§Ü§Ý§Ñ§Õ§í§Ó§Ñ§Ö§ä§ã§ñ §Ó §Ö§Õ§Ú§ß§í§Û §à§Ò§â§Ñ§Ù§ß§í§Û §à§ä§Ü§Ý§Ú§Ü §ß§Ñ §á§â§à§Ø§Ú§Ó§Ñ§Ö§Þ§í§Û §á§Ö§â§Ú§à§Õ.';
+
+      return `${core} §£§à§ã§á§â§Ú§ß§Ú§Þ§Ñ§Û§ä§Ö §ã§à§ß §ß§Ö §Ü§Ñ§Ü §Ø§×§ã§ä§Ü§à§Ö §á§â§Ö§Õ§ã§Ü§Ñ§Ù§Ñ§ß§Ú§Ö, §Ñ §Ü§Ñ§Ü §Ù§Ö§â§Ü§Ñ§Ý§à §Ó§ß§å§ä§â§Ö§ß§ß§Ö§Ô§à §ã§à§ã§ä§à§ñ§ß§Ú§ñ §Ú §á§à§Õ§ã§Ü§Ñ§Ù§Ü§å, §ß§Ñ §é§ä§à §à§Ò§â§Ñ§ä§Ú§ä§î §ä§â§Ö§Ù§Ó§à§Ö §Ó§ß§Ú§Þ§Ñ§ß§Ú§Ö §Õ§ß§×§Þ.`;
+    }
+
+    function buildMoodAndSituationAnalysis(happeningText, moodText, clarity, s1, s2, s3) {
+      const combined = `${happeningText} ${moodText}`.toLowerCase();
+      let tone = '§²§à§Ó§ß§í§Û';
+      if (/§ä§â§Ö§Ó§à§Ô|§Ò§Ö§ã§á§à§Ü§à|§Ó§à§Ý§ß|§ã§ä§â§Ñ§ç|§ß§Ñ§á§â§ñ§Ø/.test(combined)) tone = '§´§â§Ö§Ó§à§Ø§ß§í§Û / §ß§Ñ§ã§ä§à§â§à§Ø§Ö§ß§ß§í§Û';
+      else if (/§å§ã§ä§Ñ§Ý|§Ó§í§Ô§à§â|§ã§à§ß§Ý§Ú§Ó|§ã§Ú§Ý §ß§Ö§ä|§ä§ñ§Ø§Ö§Ý|§Ú§ã§ä§à§ë/.test(combined)) tone = '§µ§ã§ä§Ñ§Ó§ê§Ú§Û ¡¤ §ß§å§Ø§Ö§ß §â§Ö§ã§å§â§ã';
+      else if (/§â§Ñ§Ù§Õ§â§Ñ§Ø|§Ù§Ý|§à§Ò§Ú§Õ|§Ò§Ö§ã|§Õ§Ñ§Ó§Ý§Ö§ß/.test(combined)) tone = '§¯§Ñ§á§â§ñ§Ø§×§ß§ß§í§Û ¡¤ §ß§å§Ø§Ö§ß §á§à§Ü§à§Û';
+      else if (/§â§Ñ§Õ§à§ã§ä|§á§à§Õ§ì§×§Þ|§Ó§Õ§à§ç§ß§à§Ó|§Ý§Ö§Ô§Ü|§ñ§ã§ß|§ã§á§à§Ü§à§Û§ß|§â§à§Ó§ß/.test(combined)) tone = '§³§Ó§Ö§ä§Ý§í§Û §Ú §å§ã§ä§à§Û§é§Ú§Ó§í§Û';
+
+      const sitPart = happeningText.trim()
+        ? `§±§à §ä§Ö§Ü§å§ë§Ú§Þ §ã§à§Ò§í§ä§Ú§ñ§Þ (?${happeningText.trim()}?) §Ó§Ñ§Ø§ß§à §à§á§Ú§â§Ñ§ä§î§ã§ñ §ß§Ñ §æ§Ñ§Ü§ä§í §Ú §á§à§ß§ñ§ä§ß§å§ð §á§à§ã§Ý§Ö§Õ§à§Ó§Ñ§ä§Ö§Ý§î§ß§à§ã§ä§î §Õ§Ö§Û§ã§ä§Ó§Ú§Û.`
+        : '§´§Ö§Ü§å§ë§Ú§Ö §ã§à§Ò§í§ä§Ú§ñ §Õ§ß§ñ §Ö§ë§× §ß§Ö §à§á§Ú§ã§Ñ§ß§í ¡ª §Þ§à§Ø§ß§à §Õ§à§Ò§Ñ§Ó§Ú§ä§î §Ú§ç §Ô§à§Ý§à§ã§à§Þ §Ú§Ý§Ú §ä§Ö§Ü§ã§ä§à§Þ.';
+
+      const moodPart = moodText.trim()
+        ? `§¯§Ñ§ã§ä§â§à§Ö§ß§Ú§Ö §Ù§Ñ§æ§Ú§Ü§ã§Ú§â§à§Ó§Ñ§ß§à §Ü§Ñ§Ü ?${moodText.trim()}? (§à§á§â§Ö§Õ§Ö§Ý§×§ß§ß§í§Û §ä§à§ß: ${tone}).`
+        : `§°§á§â§Ö§Õ§Ö§Ý§×§ß§ß§í§Û §Ó§ß§å§ä§â§Ö§ß§ß§Ú§Û §ä§à§ß: ${tone}, §ê§Ü§Ñ§Ý§Ñ §ñ§ã§ß§à§ã§ä§Ú §Ú §ï§ß§Ö§â§Ô§Ú§Ú §ß§Ñ §à§ä§Þ§Ö§ä§Ü§Ö ${clarity}/10.`;
+
+      const seesawHint = Math.abs(s1) + Math.abs(s2) + Math.abs(s3) >= 6
+        ? '§¯§Ñ ?§Ó§Ö§ã§Ñ§ç-§Ü§Ñ§é§Ö§Ý§ñ§ç? §Ö§ã§ä§î §Ù§Ñ§Þ§Ö§ä§ß§í§Û §ß§Ñ§Ü§Ý§à§ß ¡ª §Ó§í§â§Ñ§Ó§ß§Ú§Ó§Ñ§ß§Ú§Ö §ê§Ü§Ñ§Ý §á§à§Þ§à§Ø§Ö§ä §ã§à§ç§â§Ñ§ß§Ú§ä§î §ä§â§Ö§Ù§Ó§à§ã§ä§î.'
+        : '§¬§à§â§à§Þ§í§ã§Ý§à ?§Ó§Ö§ã§à§Ó-§Ü§Ñ§é§Ö§Ý§Ö§Û? §Õ§Ö§â§Ø§Ú§ä§ã§ñ §Ó §â§Ñ§Ò§à§é§Ö§Þ §Õ§Ú§Ñ§á§Ñ§Ù§à§ß§Ö.';
+
+      return { tone, text: `${sitPart} ${moodPart} ${seesawHint}` };
+    }
+
+    function buildColdMirrorAnalysis(ctx) {
+      const {
+        name, situation, behavior, dreamText, moodText, intention,
+        s1, s2, s3, clarity, balancePercent, personalNum, moon,
+        lila, hex, activeValues, tracker
+      } = ctx;
+
+      const fullText = `${situation} ${behavior} ${dreamText} ${moodText} ${intention}`.toLowerCase();
+
+      const defenses = [];
+      if (/§à§ä§Ü§Ý§Ñ§Õ§í§Ó|§á§à§ä§à§Þ|§Ù§Ñ§Ó§ä§â§Ñ|§Ø§Õ§å|§ä§ñ§ß|§ß§Ö §â§Ö§ê§Ñ|§ã§à§Þ§ß§Ö§Ó§Ñ|§Ò§à§ð§ã§î/.test(fullText)) {
+        defenses.push('§Ú§Ù§Ò§Ö§Ô§Ñ§ß§Ú§Ö §Ú §á§â§à§Ü§â§Ñ§ã§ä§Ú§ß§Ñ§è§Ú§ñ §Ü§Ñ§Ü §ã§á§à§ã§à§Ò §ß§Ö §ã§ä§Ñ§Ý§Ü§Ú§Ó§Ñ§ä§î§ã§ñ §ã §ä§â§Ö§Ó§à§Ô§à§Û, §ß§Ö§à§á§â§Ö§Õ§Ö§Ý§×§ß§ß§à§ã§ä§î§ð §Ú§Ý§Ú §Ó§à§Ù§Þ§à§Ø§ß§í§Þ §à§ä§Ü§Ñ§Ù§à§Þ');
+      }
+      if (/§ã§à§Ô§Ý§Ñ§ê§Ñ|§å§Õ§à§Ò§ß|§å§Ô§à§Ø§Õ§Ñ|§ß§Ö §ç§à§é§å §à§Ò§Ú§Õ|§ä§Ö§â§á|§Þ§à§Ý§é|§Ó§Ú§ß§à§Ó§Ñ§ä|§Õ§à§Ý§Ø§Ö§ß|§à§Ò§ñ§Ù§Ñ§ß/.test(fullText)) {
+        defenses.push('§ã§à§Ô§Ý§Ñ§ê§Ñ§ä§Ö§Ý§î§ã§ä§Ó§à §Ú §Ô§Ú§á§Ö§â§à§ä§Ó§Ö§ä§ã§ä§Ó§Ö§ß§ß§à§ã§ä§î ¡ª §á§à§á§í§ä§Ü§Ñ §ã§à§ç§â§Ñ§ß§Ú§ä§î §Ó§ß§Ö§ê§ß§Ú§Û §Þ§Ú§â §Ú §à§Õ§à§Ò§â§Ö§ß§Ú§Ö §è§Ö§ß§à§Û §ã§à§Ò§ã§ä§Ó§Ö§ß§ß§í§ç §Ô§â§Ñ§ß§Ú§è §Ú §á§â§ñ§Þ§à§Ô§à §ã§Ý§à§Ó§Ñ');
+      }
+      if (/§Ü§à§ß§ä§â§à§Ý|§á§â§à§Ó§Ö§â|§Ó§ã§× §ã§Ñ§Þ|§ß§Ö §Õ§à§Ó§Ö§â|§Õ§Ö§â§Ø§Ñ|§ß§Ñ§á§â§ñ§Ô|§Ø§×§ã§ä§Ü/.test(fullText)) {
+        defenses.push('§Ô§Ú§á§Ö§â§Ü§à§ß§ä§â§à§Ý§î §Ü§Ñ§Ü §Ù§Ñ§ë§Ú§ä§Ñ §à§ä §à§ë§å§ë§Ö§ß§Ú§ñ §Ò§Ö§ã§á§à§Þ§à§ë§ß§à§ã§ä§Ú §Ú §á§à§ä§Ö§â§Ú §á§â§Ö§Õ§ã§Ü§Ñ§Ù§å§Ö§Þ§à§ã§ä§Ú');
+      }
+      if (/§à§á§â§Ñ§Ó§Õ|§à§Ò§ã§ä§à§ñ§ä§Ö§Ý§î§ã§ä§Ó|§Ó§Ú§ß§à§Ó§Ñ§ä|§ß§Ö §ñ|§ä§Ñ§Ü §Ó§í§ê|§ã§â§í§Ó|§å§ã§ä§Ñ§Ý/.test(fullText)) {
+        defenses.push('§â§Ñ§è§Ú§à§ß§Ñ§Ý§Ú§Ù§Ñ§è§Ú§ñ §Ú §á§Ö§â§Ö§ß§à§ã §à§ä§Ó§Ö§ä§ã§ä§Ó§Ö§ß§ß§à§ã§ä§Ú §ß§Ñ §Ó§ß§Ö§ê§ß§Ú§Ö §à§Ò§ã§ä§à§ñ§ä§Ö§Ý§î§ã§ä§Ó§Ñ §Ú§Ý§Ú §å§ã§ä§Ñ§Ý§à§ã§ä§î, §é§ä§à§Ò§í §ã§à§ç§â§Ñ§ß§Ú§ä§î §à§Ò§â§Ñ§Ù ?§á§â§Ñ§Ó§Ú§Ý§î§ß§à§Ô§à? §â§Ö§ê§Ö§ß§Ú§ñ');
+      }
+      if (!defenses.length) {
+        defenses.push('§å§Õ§Ö§â§Ø§Ñ§ß§Ú§Ö §á§â§Ú§Ó§í§é§ß§à§Ô§à §ã§á§à§ã§à§Ò§Ñ §â§Ö§Ñ§Ô§Ú§â§à§Ó§Ñ§ß§Ú§ñ §Õ§Ñ§Ø§Ö §ä§à§Ô§Õ§Ñ, §Ü§à§Ô§Õ§Ñ §à§ß §å§Ø§Ö §á§Ö§â§Ö§ã§ä§Ñ§×§ä §Õ§Ñ§Ó§Ñ§ä§î §ß§å§Ø§ß§í§Û §â§Ö§Ù§å§Ý§î§ä§Ñ§ä');
+      }
+
+      const personLabel = name ? `${name}` : '§¹§Ö§Ý§à§Ó§Ö§Ü';
+      const psychoText =
+        `${personLabel} §Õ§Ö§Û§ã§ä§Ó§å§Ö§ä §á§à§Õ §Ó§Ý§Ú§ñ§ß§Ú§Ö§Þ §ã§à§é§Ö§ä§Ñ§ß§Ú§ñ §á§â§Ú§Ó§í§é§ß§í§ç §Ù§Ñ§ë§Ú§ä: ${defenses.join('; ')}. ` +
+        `§©§Ñ §Ó§ß§Ö§ê§ß§Ú§Þ§Ú §à§Ò§ì§ñ§ã§ß§Ö§ß§Ú§ñ§Þ§Ú §é§Ñ§ã§ä§à §ã§ä§à§Ú§ä §Ø§Ö§Ý§Ñ§ß§Ú§Ö §Ú§Ù§Ò§Ö§Ø§Ñ§ä§î §ß§Ö§á§â§Ú§ñ§ä§ß§à§Ô§à §á§Ö§â§Ö§Ø§Ú§Ó§Ñ§ß§Ú§ñ (§ä§â§Ö§Ó§à§Ô§Ú, §Ü§à§ß§æ§Ý§Ú§Ü§ä§Ñ, §á§à§ä§Ö§â§Ú §ã§ä§Ñ§ä§å§ã§Ñ §Ú§Ý§Ú §à§ê§Ú§Ò§Ü§Ú) §á§â§ñ§Þ§à §ã§Ö§Û§é§Ñ§ã, §Õ§Ñ§Ø§Ö §Ö§ã§Ý§Ú §ï§ä§à §Ù§Ñ§Ü§â§Ö§á§Ý§ñ§Ö§ä §ä§å §Ø§Ö §ã§Ú§ä§å§Ñ§è§Ú§ð §ß§Ñ §Õ§Ú§ã§ä§Ñ§ß§è§Ú§Ú.`;
+
+      const scaleNotes = [];
+      if (s1 < 0) scaleNotes.push(`§Ú§Þ§á§å§Ý§î§ã §á§Ö§â§Ö§Ó§Ö§ê§Ú§Ó§Ñ§Ö§ä §à§ã§à§Ù§ß§Ñ§ß§ß§à§ã§ä§î (${s1})`);
+      else if (s1 > 0) scaleNotes.push(`§à§ã§à§Ù§ß§Ñ§ß§ß§à§ã§ä§î §Ó§í§ê§Ö §Ú§Þ§á§å§Ý§î§ã§Ñ (+${s1})`);
+      if (s2 < 0) scaleNotes.push(`§Ü§à§ß§ä§â§à§Ý§î §á§Ö§â§Ö§Ó§Ö§ê§Ú§Ó§Ñ§Ö§ä §Õ§à§Ó§Ö§â§Ú§Ö (${s2})`);
+      else if (s2 > 0) scaleNotes.push(`§Õ§à§Ó§Ö§â§Ú§Ö §Ó§í§ê§Ö §Ü§à§ß§ä§â§à§Ý§ñ (+${s2})`);
+      if (s3 < 0) scaleNotes.push(`§à§ä§Õ§Ñ§é§Ñ §Ú§ã§ä§à§ë§Ñ§Ö§ä §â§Ö§ã§å§â§ã (${s3})`);
+      else if (s3 > 0) scaleNotes.push(`§ß§Ñ§Ü§à§á§Ý§Ö§ß§Ú§Ö §â§Ö§ã§å§â§ã§Ñ §Ó§í§ê§Ö §à§ä§Õ§Ñ§é§Ú (+${s3})`);
+      const scalesSummary = scaleNotes.length ? scaleNotes.join(', ') : '§ê§Ü§Ñ§Ý§í §Ó §ß§å§Ý§Ö§Ó§à§Þ §â§Ñ§Ó§ß§à§Ó§Ö§ã§Ú§Ú (0)';
+
+      const trackerSummary = tracker && tracker.connected
+        ? `§±§à §Õ§Ñ§ß§ß§í§Þ ${tracker.device}: §ã§à§ß ${tracker.sleep}, §Ó§à§ã§ã§ä§Ñ§ß§à§Ó§Ý§Ö§ß§Ú§Ö ${tracker.recovery}%, §á§å§Ý§î§ã §á§à§Ü§à§ñ ${tracker.pulse} §å§Õ/§Þ§Ú§ß.`
+        : `§´§â§Ö§Ü§Ö§â §ß§Ö §á§à§Õ§Ü§Ý§ð§é§×§ß; §Ù§Ñ§ñ§Ó§Ý§Ö§ß§ß§Ñ§ñ §ñ§ã§ß§à§ã§ä§î §Ú §ï§ß§Ö§â§Ô§Ú§ñ ¡ª ${clarity}/10 (${moon}, §Ý§Ú§é§ß§à§Ö §é§Ú§ã§Ý§à ${personalNum}).`;
+
+      const behPart = behavior.trim()
+        ? `§¶§Ñ§Ü§ä§Ú§é§Ö§ã§Ü§à§Ö §á§à§Ó§Ö§Õ§Ö§ß§Ú§Ö (?${behavior.trim()}?) §á§à§Ü§Ñ§Ù§í§Ó§Ñ§Ö§ä, §é§ä§à §ã§Ý§à§Ó§Ñ §Ú §ß§Ñ§Þ§Ö§â§Ö§ß§Ú§ñ §â§Ñ§ã§ç§à§Õ§ñ§ä§ã§ñ §ã §â§Ö§Ñ§Ý§î§ß§í§Þ§Ú §Õ§Ö§Û§ã§ä§Ó§Ú§ñ§Þ§Ú §ä§Ñ§Þ, §Ô§Õ§Ö §ä§â§Ö§Ò§å§Ö§ä§ã§ñ §á§â§ñ§Þ§à§ä§Ñ §Ú§Ý§Ú §ã§Þ§Ö§ß§Ñ §á§â§Ú§Ó§í§é§ß§à§Ô§à §ê§Ñ§Ô§Ñ.`
+        : '§°§á§Ú§ã§Ñ§ß§Ú§Ö §á§à§Ó§Ö§Õ§Ö§ß§Ú§ñ §ß§Ö §Ù§Ñ§á§à§Ý§ß§Ö§ß§à ¡ª §Ò§Ö§Ù §é§Ö§ã§ä§ß§à§Û §æ§Ú§Ü§ã§Ñ§è§Ú§Ú §â§Ö§Ñ§Ý§î§ß§í§ç §á§à§ã§ä§å§á§Ü§à§Ó §Ý§Ö§Ô§Ü§à §ã§á§å§ä§Ñ§ä§î §ß§Ñ§Þ§Ö§â§Ö§ß§Ú§Ö §ã §Õ§Ö§Û§ã§ä§Ó§Ú§Ö§Þ.';
+
+      const behaviorCrossText =
+        `${behPart} §²§Ñ§Ó§ß§à§Ó§Ö§ã§Ú§Ö §ã§Ö§Û§é§Ñ§ã §ß§Ñ §å§â§à§Ó§ß§Ö ${balancePercent}% (${scalesSummary}). ${trackerSummary} ` +
+        `§£ §Ý§à§Ô§Ú§Ü§Ö §­§Ú§Ý§í §ï§ä§à §ã§à§à§ä§Ó§Ö§ä§ã§ä§Ó§å§Ö§ä §ã§à§ã§ä§à§ñ§ß§Ú§ð ?${lila.cell}? (§â§Ú§ã§Ü §à§ä§Ü§Ñ§ä§Ñ: ${lila.snake.toLowerCase()}), §Ñ §Ó §¬§ß§Ú§Ô§Ö §á§Ö§â§Ö§Þ§Ö§ß ¡ª ?${hex.title}? (${hex.move.toLowerCase()}).`;
+
+      const spread = Math.abs(s1) + Math.abs(s2) + Math.abs(s3);
+      let riskLevel = '§²§Ú§ã§Ü §á§Ö§â§Ö§Ü§à§ã§Ñ: §å§Þ§Ö§â§Ö§ß§ß§í§Û';
+      if (spread >= 8 || clarity <= 3 || (tracker && tracker.connected && tracker.recovery < 55)) {
+        riskLevel = '§²§Ú§ã§Ü §á§Ö§â§Ö§Ü§à§ã§Ñ: §á§à§Ó§í§ê§Ö§ß§ß§í§Û';
+      } else if (spread <= 3 && clarity >= 6) {
+        riskLevel = '§²§Ú§ã§Ü §á§Ö§â§Ö§Ü§à§ã§Ñ: §ß§Ú§Ù§Ü§Ú§Û / §â§Ñ§Ò§à§é§Ú§Û';
+      }
+
+      const forecastText =
+        `§¦§ã§Ý§Ú §à§ã§ä§Ñ§Ó§Ú§ä§î §á§à§Ó§Ö§Õ§Ö§ß§Ú§Ö §Ú §â§Ö§Ñ§Ü§è§Ú§Ú §Ò§Ö§Ù §Ú§Ù§Þ§Ö§ß§Ö§ß§Ú§Û, §ß§Ñ§Ú§Ò§à§Ý§Ö§Ö §Ó§Ö§â§à§ñ§ä§ß§í§Û §Ú§ã§ç§à§Õ §Ó §Ø§Ú§Ù§ß§Ú §ä§Ñ§Ü§à§Ó: §ã§Ú§ä§å§Ñ§è§Ú§ñ §Ò§å§Õ§Ö§ä §Ó§à§ã§á§â§à§Ú§Ù§Ó§à§Õ§Ú§ä§î§ã§ñ §á§à §Ü§â§å§Ô§å ¡ª §ã §Ó§â§Ö§Þ§Ö§ß§ß§í§Þ§Ú §á§Ö§â§Ú§à§Õ§Ñ§Þ§Ú §ß§Ñ§á§â§ñ§Ø§Ö§ß§Ú§ñ §Ú§Ý§Ú §Ü§Ñ§Ø§å§ë§Ö§Ô§à§ã§ñ §Ù§Ñ§ä§Ú§ê§î§ñ, §ß§à §Ò§Ö§Ù §â§Ö§Ñ§Ý§î§ß§à§Ô§à §ã§Õ§Ó§Ú§Ô§Ñ §Ó §ã§å§ä§Ú §Ó§à§á§â§à§ã§Ñ. ` +
+        `§³§Ü§â§í§ä§à§Ö §â§Ñ§Ù§Õ§â§Ñ§Ø§Ö§ß§Ú§Ö §Ú§Ý§Ú §ß§Ö§Õ§à§ã§Ü§Ñ§Ù§Ñ§ß§ß§à§ã§ä§î §Ò§å§Õ§å§ä §ß§Ñ§Ü§Ñ§á§Ý§Ú§Ó§Ñ§ä§î§ã§ñ, §â§Ö§ã§å§â§ã §Ò§å§Õ§Ö§ä §ä§â§Ñ§ä§Ú§ä§î§ã§ñ §ß§Ñ §å§Õ§Ö§â§Ø§Ñ§ß§Ú§Ö §ã§ä§Ñ§â§à§Û §ã§ç§Ö§Þ§í, §Ñ §Ü§Ý§ð§é§Ö§Ó§í§Ö §â§Ö§ê§Ö§ß§Ú§ñ §Ý§Ú§Ò§à §Ù§Ñ§ä§ñ§ß§å§ä§ã§ñ, §Ý§Ú§Ò§à §á§â§Ú§Þ§å§ä§ã§ñ §Ó §Þ§à§Þ§Ö§ß§ä §ï§Þ§à§è§Ú§à§ß§Ñ§Ý§î§ß§à§Ô§à §ã§á§Ñ§Õ§Ñ §Ú§Ý§Ú §â§Ö§Ù§Ü§à§Ô§à §â§í§Ó§Ü§Ñ. ` +
+        `§²§Ö§Ñ§Ý§î§ß§à§ã§ä§î §Þ§Ö§ß§ñ§Ö§ä§ã§ñ §ß§Ö §à§ä §æ§à§â§Þ§å§Ý§Ú§â§à§Ó§Ü§Ú §ß§Ñ§Þ§Ö§â§Ö§ß§Ú§ñ §ã§Ñ§Þ§à§Ô§à §á§à §ã§Ö§Ò§Ö, §Ñ §à§ä §ä§à§Ô§à, §Ü§Ñ§Ü§à§Ö §Õ§Ö§Û§ã§ä§Ó§Ú§Ö §ã§à§Ó§Ö§â§ê§Ñ§Ö§ä§ã§ñ §Ó §ä§à§é§Ü§Ö §Ó§í§Ò§à§â§Ñ.`;
+
+      const corrections = [];
+      if (!situation.trim() || !behavior.trim()) {
+        corrections.push('§©§Ñ§æ§Ú§Ü§ã§Ú§â§å§Û§ä§Ö §Ó §Õ§Ó§å§ç §æ§â§Ñ§Ù§Ñ§ç §Ò§Ö§Ù §à§è§Ö§ß§à§Ü: §é§ä§à §á§â§à§Ú§Ù§à§ê§Ý§à §á§à §æ§Ñ§Ü§ä§å §Ú §é§ä§à §Ú§Þ§Ö§ß§ß§à §Ó§í §ã§Õ§Ö§Ý§Ñ§Ý§Ú (§Ú§Ý§Ú §ß§Ö §ã§Õ§Ö§Ý§Ñ§Ý§Ú) §Ó §à§ä§Ó§Ö§ä.');
+      }
+      if (s1 < 0 || /§â§Ö§Ù§Ü|§ã§â§í§Ó|§ã§á§Ö§ê|§Ó§ã§á§í§Ý|§Ô§à§â§ñ§é/.test(fullText)) {
+        corrections.push('§£§Ó§Ö§Õ§Ú§ä§Ö §à§Ò§ñ§Ù§Ñ§ä§Ö§Ý§î§ß§å§ð §á§Ñ§å§Ù§å §á§Ö§â§Ö§Õ §â§Ö§Ñ§Ü§è§Ú§Ö§Û: §ã§ß§Ñ§é§Ñ§Ý§Ñ §Ù§Ñ§æ§Ú§Ü§ã§Ú§â§å§Û§ä§Ö §æ§Ñ§Ü§ä §Ú §ï§Þ§à§è§Ú§ð, §Ú §ä§à§Ý§î§Ü§à §á§à§ä§à§Þ §á§â§Ú§ß§Ú§Þ§Ñ§Û§ä§Ö §â§Ö§ê§Ö§ß§Ú§Ö §Ú§Ý§Ú §à§ä§Ó§Ö§é§Ñ§Û§ä§Ö.');
+      }
+      if (s2 < 0 || /§Ü§à§ß§ä§â§à§Ý|§Ó§ã§× §ã§Ñ§Þ|§ß§Ö §à§ä§á§å§ã§ä/.test(fullText)) {
+        corrections.push('§°§ä§Õ§Ö§Ý§Ú§ä§Ö §ä§à, §ß§Ñ §é§ä§à §Ó§í §â§Ö§Ñ§Ý§î§ß§à §Ó§Ý§Ú§ñ§Ö§ä§Ö §ã§Ó§à§Ú§Þ§Ú §Õ§Ö§Û§ã§ä§Ó§Ú§ñ§Þ§Ú, §à§ä §ä§à§Ô§à, §é§ä§à §á§â§Ú§ß§Ñ§Õ§Ý§Ö§Ø§Ú§ä §Õ§â§å§Ô§Ú§Þ §Ý§ð§Õ§ñ§Þ §Ú§Ý§Ú §Ó§ß§Ö§ê§ß§Ú§Þ §å§ã§Ý§à§Ó§Ú§ñ§Þ ¡ª §á§Ö§â§Ö§ã§ä§Ñ§ß§î§ä§Ö §ä§ñ§ß§å§ä§î §é§å§Ø§å§ð §é§Ñ§ã§ä§î.');
+      }
+      if (s3 < 0 || clarity <= 4 || (tracker && tracker.connected && tracker.recovery < 65)) {
+        corrections.push('§³§ß§Ú§Ù§î§ä§Ö §ß§Ñ§Ô§â§å§Ù§Ü§å §Ú §ß§Ö §á§â§Ú§ß§Ú§Þ§Ñ§Û§ä§Ö §ã§å§Õ§î§Ò§à§ß§à§ã§ß§í§ç §â§Ö§ê§Ö§ß§Ú§Û §ß§Ñ §Õ§Ö§æ§Ú§è§Ú§ä§Ö §â§Ö§ã§å§â§ã§Ñ: §ã§ß§Ñ§é§Ñ§Ý§Ñ §Ó§à§ã§ã§ä§Ñ§ß§à§Ó§Ú§ä§Ö §ã§à§ß §Ú §Ò§Ñ§Ù§à§Ó§í§Û §â§Ö§Ø§Ú§Þ.');
+      }
+      corrections.push(`§¯§Ñ§Ù§à§Ó§Ú§ä§Ö §á§â§ñ§Þ§à §ä§à, §é§Ö§Ô§à §Ó§í §Ú§Ù§Ò§Ö§Ô§Ñ§Ö§ä§Ö, §Ú §ã§Õ§Ö§Ý§Ñ§Û§ä§Ö §à§Õ§Ú§ß §á§â§à§Ó§Ö§â§ñ§Ö§Þ§í§Û §ê§Ñ§Ô §Ó §ã§à§Ô§Ý§Ñ§ã§Ú§Ú §ã §à§á§à§â§Ñ§Þ§Ú ?${activeValues.slice(0, 3).join(', ')}?.`);
+
+      return {
+        headline: spread >= 7
+          ? `§´§â§Ö§Ù§Ó§í§Û §â§Ñ§Ù§Ò§à§â: §á§Ö§â§Ö§Ü§à§ã §ß§Ñ §Ó§Ö§ã§Ñ§ç (${balancePercent}% §â§Ñ§Ó§ß§à§Ó§Ö§ã§Ú§ñ)`
+          : `§´§â§Ö§Ù§Ó§í§Û §â§Ñ§Ù§Ò§à§â: §ä§à§é§Ü§Ñ §Ó§í§Ò§à§â§Ñ (${balancePercent}% §â§Ñ§Ó§ß§à§Ó§Ö§ã§Ú§ñ)`,
+        riskLevel,
+        psychoText,
+        behaviorCrossText,
+        forecastText,
+        corrections: corrections.slice(0, 4)
+      };
+    }
+
+    async function runColdMirror(scrollToResult = false) {
+      updateCompassAndAssistant(false);
+
+      const situation = document.getElementById('mirrorSituationInput').value.trim();
+      const behavior = document.getElementById('mirrorBehaviorInput').value.trim();
+      const useExternal = document.getElementById('mirrorUseExternalApi').checked;
+      const endpoint = document.getElementById('mirrorApiEndpoint').value.trim();
+      const model = document.getElementById('mirrorApiModel').value.trim() || 'gpt-4o-mini';
+      const apiKey = document.getElementById('mirrorApiKey').value.trim();
+
+      saveJson(STORAGE_KEYS.mirror, {
+        situation,
+        behavior,
+        useExternal,
+        endpoint,
+        model,
+        apiKey
+      });
+
+      const name = document.getElementById('profileName').value.trim();
+      const birthDate = document.getElementById('profileBirthDate').value;
+      const s1 = Number(document.getElementById('scaleImpulse').value);
+      const s2 = Number(document.getElementById('scaleControl').value);
+      const s3 = Number(document.getElementById('scaleResource').value);
+      const clarity = Number(document.getElementById('clarityEnergySlider').value);
+      const intention = document.getElementById('intentionInput').value.trim();
+      const dreamText = document.getElementById('dreamInput').value.trim();
+      const moodText = document.getElementById('moodInput').value.trim();
+      const tracker = loadJson(STORAGE_KEYS.tracker, { connected: false });
+      const now = new Date();
+      const personalNum = getPersonalDayNumber(birthDate, name, now);
+      const { moon } = getMoonAndDaypart(now);
+
+      const spread = Math.abs(s1) + Math.abs(s2) + Math.abs(s3);
+      const balancePercent = Number(document.getElementById('balancePercentView').textContent.replace('%', '')) || 75;
+      const seed = personalNum + spread + clarity + intention.length + dreamText.length + situation.length + behavior.length;
+      const lila = LILA_STATES[seed % LILA_STATES.length];
+      const hex = ICHING_CARDS[(seed + clarity + (s2 + 5)) % ICHING_CARDS.length];
+
+      const localResult = buildColdMirrorAnalysis({
+        name, situation, behavior, dreamText, moodText, intention,
+        s1, s2, s3, clarity, balancePercent, personalNum, moon,
+        lila, hex, activeValues, tracker
+      });
+
+      const renderResult = (res) => {
+        document.getElementById('mirrorVerdictHeadline').textContent = res.headline;
+        document.getElementById('mirrorRiskBadge').textContent = res.riskLevel;
+        document.getElementById('mirrorPsychoText').textContent = res.psychoText;
+        document.getElementById('mirrorBehaviorCrossText').textContent = res.behaviorCrossText;
+        document.getElementById('mirrorOutcomeForecastText').textContent = res.forecastText;
+        document.getElementById('mirrorCorrectionList').innerHTML =
+          res.corrections.map((item) => `<li>${escapeHtml(item)}</li>`).join('');
+        document.getElementById('mirrorLastUpdated').textContent =
+          `§°§Ò§ß§à§Ó§Ý§Ö§ß§à: ${new Date().toLocaleTimeString('ru-RU', { hour: '2-digit', minute: '2-digit' })}`;
+      };
+
+      renderResult(localResult);
+
+      if (useExternal && endpoint && apiKey) {
+        try {
+          document.getElementById('mirrorLastUpdated').textContent = '§©§Ñ§á§â§à§ã §Ü §Ó§ß§Ö§ê§ß§Ö§Þ§å API¡­';
+          const systemPrompt =
+            '§´§í ¡ª §Ñ§ß§Ñ§Ý§Ú§ä§Ú§é§Ö§ã§Ü§Ú§Û §Þ§à§Õ§å§Ý§î ?§·§à§Ý§à§Õ§ß§à§Ö §Ù§Ö§â§Ü§Ñ§Ý§à? §ß§Ñ §â§å§ã§ã§Ü§à§Þ §ñ§Ù§í§Ü§Ö. §±§Ú§ê§Ú §ã§á§à§Ü§à§Û§ß§à, §Ò§Ö§Ù §Ô§â§å§Ò§à§ã§ä§Ú §Ú §â§Ñ§Ù§Õ§â§Ñ§Ø§Ö§ß§Ú§ñ, §ß§à §ç§Ý§Ñ§Õ§ß§à§Ü§â§à§Ó§ß§à, §á§â§ñ§Þ§à §Ú §ä§â§Ö§Ù§Ó§à: §Ò§Ö§Ù §Ý§Ö§ã§ä§Ú, §å§ä§Ö§ê§Ö§ß§Ú§Û §Ú §ã§Ô§Ý§Ñ§Ø§Ú§Ó§Ñ§ß§Ú§ñ §å§Ô§Ý§à§Ó. ' +
+            '§£§Ö§â§ß§Ú §ã§ä§â§à§Ô§à JSON §ã §á§à§Ý§ñ§Þ§Ú: headline, riskLevel, psychoText, behaviorCrossText, forecastText, corrections (§Þ§Ñ§ã§ã§Ú§Ó §Ú§Ù 3-4 §ã§ä§â§à§Ü).';
+          const userPayload = JSON.stringify({
+            name, situation, behavior, intention, dreamText, moodText,
+            scales: { impulseVsAwareness: s1, controlVsTrust: s2, givingVsResource: s3 },
+            clarity, balancePercent, personalNum, moon,
+            lila: lila.cell, iching: hex.title, values: activeValues, tracker
+          });
+
+          const response = await fetch(endpoint, {
+            method: 'POST',
+            headers: {
+              'Content-Type': 'application/json',
+              'Authorization': `Bearer ${apiKey}`
+            },
+            body: JSON.stringify({
+              model,
+              temperature: 0.35,
+              messages: [
+                { role: 'system', content: systemPrompt },
+                { role: 'user', content: userPayload }
+              ]
+            })
+          });
+
+          if (!response.ok) throw new Error(`HTTP ${response.status}`);
+          const data = await response.json();
+          const content = data?.choices?.[0]?.message?.content || '';
+          const jsonMatch = content.match(/\{[\s\S]*\}/);
+          if (jsonMatch) {
+            const parsed = JSON.parse(jsonMatch[0]);
+            if (parsed.psychoText && parsed.forecastText && Array.isArray(parsed.corrections)) {
+              renderResult({
+                headline: parsed.headline || localResult.headline,
+                riskLevel: parsed.riskLevel || localResult.riskLevel,
+                psychoText: parsed.psychoText,
+                behaviorCrossText: parsed.behaviorCrossText || localResult.behaviorCrossText,
+                forecastText: parsed.forecastText,
+                corrections: parsed.corrections
+              });
+              showToast('§²§Ñ§Ù§Ò§à§â ?§·§à§Ý§à§Õ§ß§à§Ö §Ù§Ö§â§Ü§Ñ§Ý§à? §à§Ò§ß§à§Ó§Ý§×§ß §é§Ö§â§Ö§Ù §Ó§ß§Ö§ê§ß§Ú§Û API.');
+            }
+          }
+        } catch (err) {
+          showToast('§£§ß§Ö§ê§ß§Ú§Û API §ß§Ö §à§ä§Ó§Ö§ä§Ú§Ý ¡ª §à§ã§ä§Ñ§Ó§Ý§Ö§ß §Ñ§Ó§ä§à§ß§à§Þ§ß§í§Û §ä§â§Ö§Ù§Ó§í§Û §â§Ñ§Ù§Ò§à§â.');
+          document.getElementById('mirrorLastUpdated').textContent = '§¡§Ó§ä§à§ß§à§Þ§ß§í§Û §â§Ñ§Ù§Ò§à§â (§Ó§ß§Ö§ê§ß§Ú§Û API §ß§Ö§Õ§à§ã§ä§å§á§Ö§ß)';
+        }
+      }
+
+      if (scrollToResult) {
+        document.getElementById('coldMirrorOutput').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+      }
+    }
+
+    function updateCompassAndAssistant(scrollToAnalysis = false) {
+      const name = document.getElementById('profileName').value.trim();
+      const birthDate = document.getElementById('profileBirthDate').value;
+      const birthTime = document.getElementById('profileBirthTime').value;
+      const birthPlace = document.getElementById('profileBirthPlace').value.trim();
+
+      const s1 = Number(document.getElementById('scaleImpulse').value);
+      const s2 = Number(document.getElementById('scaleControl').value);
+      const s3 = Number(document.getElementById('scaleResource').value);
+      const clarity = Number(document.getElementById('clarityEnergySlider').value);
+      const timeframe = document.getElementById('timeframeSelect').value;
+      const intention = document.getElementById('intentionInput').value.trim();
+
+      const dreamText = document.getElementById('dreamInput').value.trim();
+      const happeningText = document.getElementById('happeningInput').value.trim();
+      const moodText = document.getElementById('moodInput').value.trim();
+
+      const tracker = loadJson(STORAGE_KEYS.tracker, { connected: false });
+
+      document.getElementById('labelScale1').textContent = describeAxis(s1, '§ª§Þ§á§å§Ý§î§ã', '§°§ã§à§Ù§ß§Ñ§ß§ß§à§ã§ä§î');
+      document.getElementById('labelScale2').textContent = describeAxis(s2, '§¨§×§ã§ä§Ü§Ú§Û §Ü§à§ß§ä§â§à§Ý§î', '§¥§à§Ó§Ö§â§Ú§Ö');
+      document.getElementById('labelScale3').textContent = describeAxis(s3, '§°§ä§Õ§Ñ§é§Ñ', '§¯§Ñ§Ü§à§á§Ý§Ö§ß§Ú§Ö §â§Ö§ã§å§â§ã§Ñ');
+      document.getElementById('clarityEnergyValue').textContent = `${clarity} / 10`;
+
+      const tiltDeg = ((s1 + s2 + s3) / 15) * 18;
+      document.getElementById('seesawGroup').style.transform = `rotate(${tiltDeg.toFixed(1)}deg)`;
+
+      const now = new Date();
+      const personalNum = getPersonalDayNumber(birthDate, name, now);
+      const { moon, daypart } = getMoonAndDaypart(now);
+
+      const spread = Math.abs(s1) + Math.abs(s2) + Math.abs(s3);
+      const balanceScore = Math.max(0, 1 - spread / 15);
+      const clarityScore = clarity / 10;
+      const trackerAdjust = tracker && tracker.connected ? (tracker.recovery >= 70 ? 0.04 : -0.04) : 0;
+
+      const balancePercent = Math.max(30, Math.min(99, Math.round((balanceScore * 0.65 + clarityScore * 0.35 + trackerAdjust) * 100)));
+      const alignmentPercent = Math.max(35, Math.min(99, Math.round((balanceScore * 0.5 + clarityScore * 0.35 + 0.15 + trackerAdjust) * 100)));
+
+      document.getElementById('rhythmPersonalNum').textContent = String(personalNum);
+      document.getElementById('rhythmMoon').textContent = moon;
+      document.getElementById('rhythmDaypart').textContent = daypart;
+      document.getElementById('rhythmAlignment').textContent = `${alignmentPercent}%`;
+      document.getElementById('balancePercentView').textContent = `${balancePercent}%`;
+
+      document.getElementById('balanceHeadline').textContent = `§²§Ñ§Ó§ß§à§Ó§Ö§ã§Ú§Ö ${balancePercent}% ¡¤ §¹§Ú§ã§Ý§à ${personalNum}`;
+      document.getElementById('balanceSummaryText').textContent = spread >= 7
+        ? '§¯§Ñ §Ó§Ö§ã§Ñ§ç §Ù§Ñ§Þ§Ö§ä§Ö§ß §ã§Õ§Ó§Ú§Ô ¡ª §Þ§ñ§Ô§Ü§à §Ó§í§â§à§Ó§ß§ñ§Û§ä§Ö §ä§Ö§Þ§á §Ú §ß§Ö §ä§â§Ö§Ò§å§Û§ä§Ö §à§ä §ã§Ö§Ò§ñ §Ø§×§ã§ä§Ü§à§Û §Ú§Õ§Ö§Ñ§Ý§î§ß§à§ã§ä§Ú.'
+        : '§¬§à§â§à§Þ§í§ã§Ý§à §Ò§Ý§Ú§Ù§Ü§à §Ü §ã§á§à§Ü§à§Û§ß§à§Þ§å §è§Ö§ß§ä§â§å: §á§à§Õ§ç§à§Õ§ñ§ë§Ö§Ö §ã§à§ã§ä§à§ñ§ß§Ú§Ö §Õ§Ý§ñ §ñ§ã§ß§í§ç §Ú §á§à§ã§Ý§Ö§Õ§à§Ó§Ñ§ä§Ö§Ý§î§ß§í§ç §ê§Ñ§Ô§à§Ó.';
+
+      let shiftNote = '§³§à§ç§â§Ñ§ß§ñ§Û§ä§Ö §ã§á§à§Ü§à§Û§ß§í§Û §ä§Ö§Þ§á §Ú §à§á§Ú§â§Ñ§Û§ä§Ö§ã§î §ß§Ñ §Ó§í§Ò§â§Ñ§ß§ß§í§Ö §è§Ö§ß§ß§à§ã§ä§Ú.';
+      if (s1 <= -3) shiftNote = '§³§Õ§Ö§Ý§Ñ§Û§ä§Ö §Ü§à§â§à§ä§Ü§å§ð §á§Ñ§å§Ù§å, §é§ä§à§Ò§í §Ú§Þ§á§å§Ý§î§ã §ß§Ö §à§á§Ö§â§Ö§Ø§Ñ§Ý §à§ã§à§Ù§ß§Ñ§ß§ß§à§ã§ä§î.';
+      else if (s2 <= -3) shiftNote = '§°§ã§Ý§Ñ§Ò§î§ä§Ö §Ø§×§ã§ä§Ü§Ú§Û §Ü§à§ß§ä§â§à§Ý§î §Ú §Õ§Ñ§Û§ä§Ö §ã§à§Ò§í§ä§Ú§ñ§Þ §â§Ñ§Ù§Ó§à§â§Ñ§é§Ú§Ó§Ñ§ä§î§ã§ñ §Ö§ã§ä§Ö§ã§ä§Ó§Ö§ß§ß§à.';
+      else if (s3 <= -3) shiftNote = '§£§Ö§â§ß§Ú§ä§Ö §é§Ñ§ã§ä§î §Ó§ß§Ú§Þ§Ñ§ß§Ú§ñ §Ü §ß§Ñ§Ü§à§á§Ý§Ö§ß§Ú§ð §ã§à§Ò§ã§ä§Ó§Ö§ß§ß§à§Ô§à §â§Ö§ã§å§â§ã§Ñ.';
+
+      document.getElementById('balanceShiftText').textContent = shiftNote;
+      document.getElementById('balanceSyncText').textContent = tracker && tracker.connected
+        ? `${tracker.device}: §ã§à§ß ${tracker.sleep}, §Ó§à§ã§ã§ä§Ñ§ß§à§Ó§Ý§Ö§ß§Ú§Ö ${tracker.recovery}%, §á§å§Ý§î§ã ${tracker.pulse} §å§Õ/§Þ§Ú§ß.`
+        : `${moon} ¡¤ ${daypart}. §´§â§Ö§Ü§Ö§â §ß§Ö §á§à§Õ§Ü§Ý§ð§é§×§ß.`;
+
+      const seed = personalNum + spread + clarity + intention.length + dreamText.length + happeningText.length + moodText.length;
+      const lila = LILA_STATES[seed % LILA_STATES.length];
+      document.getElementById('lilaCellTitle').textContent = lila.cell;
+      document.getElementById('lilaLessonText').textContent = lila.lesson;
+      document.getElementById('lilaArrowText').textContent = lila.arrow;
+      document.getElementById('lilaSnakeText').textContent = lila.snake;
+
+      const hex = ICHING_CARDS[(seed + clarity + (s2 + 5)) % ICHING_CARDS.length];
+      document.getElementById('ichingHorizonBadge').textContent = timeframe;
+      document.getElementById('ichingTitleText').textContent = hex.title;
+      document.getElementById('ichingMoveText').textContent = hex.move;
+      document.getElementById('ichingTacticText').textContent = hex.tactic;
+      drawHexagram(hex.lines);
+
+      const whoPrefix = name ? `${name}, §à§â§Ú§Ö§ß§ä§Ú§â` : '§°§â§Ú§Ö§ß§ä§Ú§â';
+      const intentPart = intention ? `§á§à §ß§Ñ§Þ§Ö§â§Ö§ß§Ú§ð ?${intention}?` : '§Õ§Ý§ñ §ä§Ö§Ü§å§ë§Ö§Ô§à §ã§à§ã§ä§à§ñ§ß§Ú§ñ';
+      document.getElementById('situationsContextSub').textContent = `${whoPrefix} ${timeframe} ${intentPart}.`;
+      document.getElementById('situationsValuesPill').textContent = `§°§á§à§â§í: ${activeValues.join(', ')}`;
+
+      document.getElementById('tipBusiness').textContent = clarity <= 4
+        ? '§£§í§Ò§Ö§â§Ú§ä§Ö §à§Õ§ß§à §Ô§Ý§Ñ§Ó§ß§à§Ö §Õ§Ö§Ý§à §Ú §à§ã§ä§Ñ§Ó§î§ä§Ö §Ó§â§Ö§Þ§ñ §ß§Ñ §ã§á§à§Ü§à§Û§ß§í§Û §à§ä§Õ§í§ç §Ò§Ö§Ù §á§Ö§â§Ö§Ô§â§å§Ù§Ü§Ú.'
+        : '§¥§Ó§Ú§Ô§Ñ§Û§ä§Ö§ã§î §á§à§ã§Ý§Ö§Õ§à§Ó§Ñ§ä§Ö§Ý§î§ß§à §à§ä §Ü§Ý§ð§é§Ö§Ó§à§Ô§à §ê§Ñ§Ô§Ñ §Ü §Ù§Ñ§Ó§Ö§â§ê§Ö§ß§Ú§ð §Ó §ã§à§Ô§Ý§Ñ§ã§Ú§Ú §ã §è§Ö§ß§ß§à§ã§ä§ñ§Þ§Ú.';
+
+      document.getElementById('tipCommunication').textContent = s2 < 0
+        ? '§£ §â§Ñ§Ù§Ô§à§Ó§à§â§Ö §Þ§Ö§ß§î§ê§Ö §ã§ä§â§Ö§Þ§Ú§ä§Ö§ã§î §Ü §Ø§×§ã§ä§Ü§à§Þ§å §Ü§à§ß§ä§â§à§Ý§ð ¡ª §ã§á§à§Ü§à§Û§ß§à§Ö §Ó§ß§Ú§Þ§Ñ§ß§Ú§Ö §ã§ß§Ú§Þ§Ö§ä §ß§Ñ§á§â§ñ§Ø§Ö§ß§Ú§Ö.'
+        : '§¤§à§Ó§à§â§Ú§ä§Ö §Þ§ñ§Ô§Ü§à, §á§â§ñ§Þ§à §Ú §å§Ó§Ñ§Ø§Ú§ä§Ö§Ý§î§ß§à ¡ª §à§ä§Ü§â§í§ä§à§ã§ä§î §á§à§Þ§à§Ô§Ñ§Ö§ä §å§ã§Ý§í§ê§Ñ§ä§î §Õ§â§å§Ô §Õ§â§å§Ô§Ñ.';
+
+      document.getElementById('tipChoice').textContent = s1 < 0
+        ? '§±§Ö§â§Ö§Õ §â§Ö§ê§Ö§ß§Ú§Ö§Þ §ã§Õ§Ö§Ý§Ñ§Û§ä§Ö §á§Ñ§å§Ù§å §Ú §á§â§à§Ó§Ö§â§î§ä§Ö, §ß§Ö §ä§à§Ý§Ü§Ñ§Ö§ä §Ý§Ú §Ó§Ñ§ã §ã§Ú§ð§Þ§Ú§ß§å§ä§ß§í§Û §á§à§â§í§Ó.'
+        : '§£§í§Ò§Ú§â§Ñ§Û§ä§Ö §ê§Ñ§Ô, §Ü§à§ä§à§â§í§Û §ã§à§ç§â§Ñ§ß§ñ§Ö§ä §Ó§ß§å§ä§â§Ö§ß§ß§Ö§Ö §ã§á§à§Ü§à§Û§ã§ä§Ó§Ú§Ö §Ú §å§ã§ä§à§Û§é§Ú§Ó§à§ã§ä§î.';
+
+      document.getElementById('tipDoubts').textContent =
+        '§±§â§Ú §ã§à§Þ§ß§Ö§ß§Ú§Ú §Ú§Ý§Ú §å§ã§ä§Ñ§Ý§à§ã§ä§Ú §Ú§ã§á§à§Ý§î§Ù§å§Û§ä§Ö ?§±§Ñ§å§Ù§å §Õ§í§ç§Ñ§ß§Ú§ñ 4¨C4¨C6? §Ú §ß§Ö §á§â§Ú§ß§Ú§Þ§Ñ§Û§ä§Ö §Ø§×§ã§ä§Ü§Ú§ç §â§Ö§ê§Ö§ß§Ú§Û §ß§Ñ §ã§á§Ñ§Õ§Ö §ã§Ú§Ý.';
+
+      const dreamAnalysis = buildDreamAnalysis(dreamText);
+      const moodSitAnalysis = buildMoodAndSituationAnalysis(happeningText, moodText, clarity, s1, s2, s3);
+
+      document.getElementById('analysisTonePill').textContent = `§´§à§ß: ${moodSitAnalysis.tone}`;
+      document.getElementById('analysisDreamText').textContent = dreamAnalysis;
+      document.getElementById('analysisSituationMoodText').textContent = moodSitAnalysis.text;
+
+      const greeting = name ? `${name}, §Ô§Ý§Ñ§Ó§ß§í§Û §Ó§í§Ó§à§Õ:` : '§¤§Ý§Ñ§Ó§ß§í§Û §Ó§í§Ó§à§Õ:';
+      document.getElementById('analysisConclusionText').textContent =
+        `${greeting} §ã§Ö§Û§é§Ñ§ã §Ó§Ñ§Ø§ß§Ö§Ö §Ó§ã§Ö§Ô§à §ã§à§é§Ö§ä§Ñ§ä§î §Þ§ñ§Ô§Ü§å§ð §ñ§ã§ß§à§ã§ä§î (${clarity}/10) §Ú §Ò§Ö§â§Ö§Ø§ß§í§Û §â§Ú§ä§Þ (${balancePercent}% §â§Ñ§Ó§ß§à§Ó§Ö§ã§Ú§ñ), §ß§Ö §á§à§Õ§Ô§à§ß§ñ§ñ §ã§à§Ò§í§ä§Ú§ñ §ã§Ú§Ý§à§Û.`;
+
+      document.getElementById('analysisFieldCrossText').textContent =
+        `§³§à§Ù§Ó§å§é§Ú§Ö §á§à§Ý§Ö§Û: ${lila.cell} §Ú ${hex.title}. §°§á§à§â§í §Õ§ß§ñ ¡ª ${activeValues.join(', ')}.`;
+
+      const steps = [];
+      if (clarity <= 4 || /§å§ã§ä§Ñ§Ý|§ã§à§ß§Ý§Ú§Ó|§Ú§ã§ä§à§ë/.test(`${happeningText} ${moodText}`.toLowerCase())) {
+        steps.push('§³§Õ§Ö§Ý§Ñ§Û§ä§Ö §Õ§í§ç§Ñ§ä§Ö§Ý§î§ß§å§ð §á§Ñ§å§Ù§å 4¨C4¨C6 §Ú §ã§ß§Ú§Þ§Ú§ä§Ö §Ý§Ú§ê§ß§ð§ð §ß§Ñ§Ô§â§å§Ù§Ü§å §ß§Ñ §Ò§Ý§Ú§Ø§Ñ§Û§ê§Ú§Ö §é§Ñ§ã§í.');
+      } else {
+        steps.push('§°§á§â§Ö§Õ§Ö§Ý§Ú§ä§Ö §à§Õ§Ú§ß §ñ§ã§ß§í§Û §Ú §Ó§í§á§à§Ý§ß§Ú§Þ§í§Û §ê§Ñ§Ô §ß§Ñ §ã§Ö§Ô§à§Õ§ß§ñ §Ú §ã§Õ§Ö§Ý§Ñ§Û§ä§Ö §Ö§Ô§à §Ò§Ö§Ù §ã§á§Ö§ê§Ü§Ú.');
+      }
+      if (dreamText) {
+        steps.push('§©§Ñ§Þ§Ö§ä§î§ä§Ö, §Ü§Ñ§Ü§à§Û §à§Ò§â§Ñ§Ù §ã§ß§Ñ §à§ä§Ü§Ý§Ú§Ü§Ñ§Ö§ä§ã§ñ §Ó §ã§Ö§Ô§à§Õ§ß§ñ§ê§ß§Ö§Þ §à§Ò§ë§Ö§ß§Ú§Ú §Ú§Ý§Ú §Ó§í§Ò§à§â§Ö, §Ú §à§ä§ß§Ö§ã§Ú§ä§Ö§ã§î §Ü §ß§Ö§Þ§å §Ò§Ö§â§Ö§Ø§ß§à.');
+      } else {
+        steps.push('§¬§à§Ô§Õ§Ñ §á§à§ñ§Ó§Ú§ä§ã§ñ §à§Ò§â§Ñ§Ù §ã§ß§Ñ §Ú§Ý§Ú §Ó§Ñ§Ø§ß§Ñ§ñ §Þ§í§ã§Ý§î, §ß§Ñ§Õ§Ú§Ü§ä§å§Û§ä§Ö §Ú§ç §Ô§à§Ý§à§ã§à§Þ §Ú§Ý§Ú §Ù§Ñ§á§Ú§ê§Ú§ä§Ö §Ó §ã§à§à§ä§Ó§Ö§ä§ã§ä§Ó§å§ð§ë§Ö§Ö §á§à§Ý§Ö.');
+      }
+      steps.push(`§³§Ó§Ö§â§î§ä§Ö §ã§Ó§à§Û §ã§Ý§Ö§Õ§å§ð§ë§Ú§Û §á§à§ã§ä§å§á§à§Ü §ã §è§Ö§ß§ß§à§ã§ä§ñ§Þ§Ú ?${activeValues.slice(0, 2).join('? §Ú ?')}?.`);
+
+      document.getElementById('analysisNextStepsList').innerHTML =
+        steps.map((st) => `<li>${escapeHtml(st)}</li>`).join('');
+
+      const sitEl = document.getElementById('mirrorSituationInput');
+      const behEl = document.getElementById('mirrorBehaviorInput');
+      if (sitEl && behEl) {
+        const mirrorRes = buildColdMirrorAnalysis({
+          name,
+          situation: sitEl.value.trim(),
+          behavior: behEl.value.trim(),
+          dreamText,
+          moodText,
+          intention,
+          s1, s2, s3, clarity, balancePercent, personalNum, moon,
+          lila, hex, activeValues, tracker
+        });
+        document.getElementById('mirrorVerdictHeadline').textContent = mirrorRes.headline;
+        document.getElementById('mirrorRiskBadge').textContent = mirrorRes.riskLevel;
+        document.getElementById('mirrorPsychoText').textContent = mirrorRes.psychoText;
+        document.getElementById('mirrorBehaviorCrossText').textContent = mirrorRes.behaviorCrossText;
+        document.getElementById('mirrorOutcomeForecastText').textContent = mirrorRes.forecastText;
+        document.getElementById('mirrorCorrectionList').innerHTML =
+          mirrorRes.corrections.map((item) => `<li>${escapeHtml(item)}</li>`).join('');
+      }
+
+      saveJson(STORAGE_KEYS.profile, { name, birthDate, birthTime, birthPlace, activeValues });
+      saveJson(STORAGE_KEYS.state, { s1, s2, s3, clarity, timeframe, intention });
+      saveJson(STORAGE_KEYS.assistant, { dreamText, happeningText, moodText });
+
+      if (scrollToAnalysis) {
+        document.getElementById('assistantAnalysisResult').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+      }
+    }
+
+    // Web Speech API (§â§Ñ§ã§á§à§Ù§ß§Ñ§Ó§Ñ§ß§Ú§Ö §â§Ö§é§Ú §ß§Ñ §â§å§ã§ã§Ü§à§Þ §ñ§Ù§í§Ü§Ö)
+    const SpeechRecognitionClass = window.SpeechRecognition || window.webkitSpeechRecognition || null;
+    const voiceSupportBadge = document.getElementById('voiceSupportBadge');
+    const micToggleBtn = document.getElementById('micToggleBtn');
+    const micBtnText = document.getElementById('micBtnText');
+    const voiceStatusText = document.getElementById('voiceStatusText');
+    const voiceInterimPreview = document.getElementById('voiceInterimPreview');
+    const voiceVisualizer = document.getElementById('voiceVisualizer');
+    const voiceTargetSelect = document.getElementById('voiceTargetSelect');
+
+    let recognition = null;
+    let isListening = false;
+
+    function getTargetTextareaId(targetKey) {
+      if (targetKey === 'happening') return 'happeningInput';
+      if (targetKey === 'mood') return 'moodInput';
+      return 'dreamInput';
+    }
+
+    function appendToTargetField(targetKey, spokenText) {
+      const clean = spokenText.trim();
+      if (!clean) return;
+      const el = document.getElementById(getTargetTextareaId(targetKey));
+      el.value = el.value.trim() ? `${el.value.trim()} ${clean}` : clean;
+      updateCompassAndAssistant(false);
+    }
+
+    function stopVoiceRecognition() {
+      if (recognition && isListening) {
+        try {
+          recognition.stop();
+        } catch (e) {}
+      }
+      isListening = false;
+      micToggleBtn.classList.remove('mic-active');
+      micBtnText.textContent = '§¯§Ñ§Õ§Ú§Ü§ä§à§Ó§Ñ§ä§î §Ô§à§Ý§à§ã§à§Þ';
+      voiceVisualizer.classList.remove('voice-listening');
+    }
+
+    function startVoiceRecognition() {
+      if (!SpeechRecognitionClass) {
+        showToast('§¤§à§Ý§à§ã§à§Ó§à§Û §Ó§Ó§à§Õ §ß§Ö §á§à§Õ§Õ§Ö§â§Ø§Ú§Ó§Ñ§Ö§ä§ã§ñ §Ó §ï§ä§à§Þ §Ò§â§Ñ§å§Ù§Ö§â§Ö. §ª§ã§á§à§Ý§î§Ù§å§Û§ä§Ö §â§å§é§ß§à§Û §Ó§Ó§à§Õ §ß§Ú§Ø§Ö.');
+        voiceStatusText.textContent = '§²§Ö§é§î §Ó §Ò§â§Ñ§å§Ù§Ö§â§Ö §ß§Ö§Õ§à§ã§ä§å§á§ß§Ñ ¡ª §Õ§à§ã§ä§å§á§Ö§ß §â§å§é§ß§à§Û §Ó§Ó§à§Õ';
+        return;
+      }
+
+      if (isListening) {
+        stopVoiceRecognition();
+        return;
+      }
+
+      try {
+        recognition = new SpeechRecognitionClass();
+        recognition.lang = 'ru-RU';
+        recognition.interimResults = true;
+        recognition.continuous = true;
+
+        const chosenTarget = voiceTargetSelect.value;
+
+        recognition.onstart = () => {
+          isListening = true;
+          micToggleBtn.classList.add('mic-active');
+          micBtnText.textContent = '§°§ã§ä§Ñ§ß§à§Ó§Ú§ä§î §Ù§Ñ§á§Ú§ã§î';
+          voiceVisualizer.classList.add('voice-listening');
+          voiceStatusText.textContent = '§³§Ý§å§ê§Ñ§ð §Ó§Ñ§ã¡­ §Ô§à§Ó§à§â§Ú§ä§Ö §ã§á§à§Ü§à§Û§ß§à §ß§Ñ §â§å§ã§ã§Ü§à§Þ §ñ§Ù§í§Ü§Ö';
+          voiceInterimPreview.textContent = '§ª§Õ§×§ä §Ù§Ñ§á§Ú§ã§î §â§Ö§é§Ú¡­';
+        };
+
+        recognition.onresult = (event) => {
+          let interim = '';
+          let finalChunk = '';
+
+          for (let i = event.resultIndex; i < event.results.length; i += 1) {
+            const transcript = event.results[i][0].transcript;
+            if (event.results[i].isFinal) {
+              finalChunk += `${transcript} `;
+            } else {
+              interim += transcript;
+            }
+          }
+
+          if (interim) {
+            voiceInterimPreview.textContent = `§³§Ý§í§ê§å: ?${interim.trim()}?`;
+          }
+
+          if (finalChunk.trim()) {
+            appendToTargetField(chosenTarget, finalChunk.trim());
+            voiceInterimPreview.textContent = `§©§Ñ§á§Ú§ã§Ñ§ß§à: ?${finalChunk.trim()}?`;
+          }
+        };
+
+        recognition.onerror = (event) => {
+          stopVoiceRecognition();
+          if (event.error === 'not-allowed' || event.error === 'service-not-allowed') {
+            voiceStatusText.textContent = '§¥§à§ã§ä§å§á §Ü §Þ§Ú§Ü§â§à§æ§à§ß§å §ß§Ö §â§Ñ§Ù§â§Ö§ê§×§ß';
+            showToast('§²§Ñ§Ù§â§Ö§ê§Ú§ä§Ö §Õ§à§ã§ä§å§á §Ü §Þ§Ú§Ü§â§à§æ§à§ß§å §Ó §ß§Ñ§ã§ä§â§à§Û§Ü§Ñ§ç §Ò§â§Ñ§å§Ù§Ö§â§Ñ §Ú§Ý§Ú §Ó§Ó§Ö§Õ§Ú§ä§Ö §ä§Ö§Ü§ã§ä §Ó§â§å§é§ß§å§ð.');
+          } else if (event.error === 'no-speech') {
+            voiceStatusText.textContent = '§²§Ö§é§î §ß§Ö §à§Ò§ß§Ñ§â§å§Ø§Ö§ß§Ñ ¡ª §á§à§á§â§à§Ò§å§Û§ä§Ö §ã§ß§à§Ó§Ñ §Ú§Ý§Ú §ß§Ñ§á§Ú§ê§Ú§ä§Ö §ä§Ö§Ü§ã§ä';
+            showToast('§²§Ö§é§î §ß§Ö §â§Ñ§ã§á§à§Ù§ß§Ñ§ß§Ñ. §¯§Ñ§Ø§Þ§Ú§ä§Ö §Þ§Ú§Ü§â§à§æ§à§ß §Ö§ë§× §â§Ñ§Ù §Ú§Ý§Ú §Ó§Ó§Ö§Õ§Ú§ä§Ö §ä§Ö§Ü§ã§ä.');
+          } else {
+            voiceStatusText.textContent = '§¯§Ö §å§Õ§Ñ§Ý§à§ã§î §Ù§Ñ§Ó§Ö§â§ê§Ú§ä§î §â§Ñ§ã§á§à§Ù§ß§Ñ§Ó§Ñ§ß§Ú§Ö §Ô§à§Ý§à§ã§Ñ';
+            showToast('§°§ê§Ú§Ò§Ü§Ñ §Þ§Ú§Ü§â§à§æ§à§ß§Ñ. §£§í §Þ§à§Ø§Ö§ä§Ö §á§â§à§Õ§à§Ý§Ø§Ú§ä§î §Ó§Ó§à§Õ §ä§Ö§Ü§ã§ä§à§Þ.');
+          }
+        };
+
+        recognition.onend = () => {
+          const wasActive = isListening;
+          stopVoiceRecognition();
+          if (wasActive) {
+            voiceStatusText.textContent = '§©§Ñ§á§Ú§ã§î §Ô§à§Ý§à§ã§Ñ §Ù§Ñ§Ó§Ö§â§ê§Ö§ß§Ñ';
+            if (document.getElementById('autoAnalyzeVoiceCheckbox').checked) {
+              updateCompassAndAssistant(true);
+              showToast('§¤§à§Ý§à§ã§à§Ó§Ñ§ñ §Ù§Ñ§á§Ú§ã§î §á§â§à§Ñ§ß§Ñ§Ý§Ú§Ù§Ú§â§à§Ó§Ñ§ß§Ñ.');
+            }
+          }
+        };
+
+        recognition.start();
+      } catch (err) {
+        stopVoiceRecognition();
+        voiceStatusText.textContent = '§®§Ú§Ü§â§à§æ§à§ß §ß§Ö§Õ§à§ã§ä§å§á§Ö§ß ¡ª §Ú§ã§á§à§Ý§î§Ù§å§Û§ä§Ö §ä§Ö§Ü§ã§ä§à§Ó§í§Ö §á§à§Ý§ñ';
+        showToast('§¯§Ö §å§Õ§Ñ§Ý§à§ã§î §Ù§Ñ§á§å§ã§ä§Ú§ä§î §Þ§Ú§Ü§â§à§æ§à§ß. §ª§ã§á§à§Ý§î§Ù§å§Û§ä§Ö §Ó§Ó§à§Õ §ä§Ö§Ü§ã§ä§à§Þ.');
+      }
+    }
+
+    if (SpeechRecognitionClass) {
+      voiceSupportBadge.textContent = '§¤§à§Ý§à§ã ru-RU §Ô§à§ä§à§Ó';
+      voiceSupportBadge.className = 'text-xs px-3 py-0.5 rounded-full bg-[#698e7e]/18 text-[#365447] font-medium';
+    } else {
+      voiceSupportBadge.textContent = '§´§à§Ý§î§Ü§à §â§å§é§ß§à§Û §Ó§Ó§à§Õ';
+      voiceSupportBadge.className = 'text-xs px-3 py-0.5 rounded-full bg-white/80 text-[#5d6c66]';
+    }
+
+    micToggleBtn.addEventListener('click', startVoiceRecognition);
+
+    document.querySelectorAll('.target-mic-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        voiceTargetSelect.value = btn.getAttribute('data-target');
+        startVoiceRecognition();
+      });
+    });
+
+    document.querySelectorAll('.sample-chip').forEach((chip) => {
+      chip.addEventListener('click', () => {
+        const field = chip.getAttribute('data-field');
+        const text = chip.getAttribute('data-text');
+        document.getElementById(getTargetTextareaId(field)).value = text;
+        updateCompassAndAssistant(false);
+      });
+    });
+
+    document.querySelectorAll('.mood-chip').forEach((chip) => {
+      chip.addEventListener('click', () => {
+        const moodVal = chip.getAttribute('data-mood');
+        const moodEl = document.getElementById('moodInput');
+        moodEl.value = moodEl.value.trim() ? `${moodEl.value.trim()}. ${moodVal}` : moodVal;
+        updateCompassAndAssistant(false);
+      });
+    });
+
+    document.getElementById('analyzeAssistantBtn').addEventListener('click', () => {
+      updateCompassAndAssistant(true);
+      showToast('§¡§ß§Ñ§Ý§Ú§Ù §Ù§Ñ§Þ§Ö§ä§à§Ü §à§Ò§ß§à§Ó§Ý§×§ß.');
+    });
+
+    document.getElementById('clearAssistantInputsBtn').addEventListener('click', () => {
+      stopVoiceRecognition();
+      document.getElementById('dreamInput').value = '';
+      document.getElementById('happeningInput').value = '';
+      document.getElementById('moodInput').value = '';
+      voiceInterimPreview.textContent = '§±§à§Ý§ñ §à§é§Ú§ë§Ö§ß§í. §®§à§Ø§ß§à §ß§Ñ§Õ§Ú§Ü§ä§à§Ó§Ñ§ä§î §Ú§Ý§Ú §ß§Ñ§á§Ú§ã§Ñ§ä§î §ß§à§Ó§í§Ö §Ù§Ñ§Þ§Ö§ä§Ü§Ú.';
+      updateCompassAndAssistant(false);
+      showToast('§©§Ñ§á§Ú§ã§Ú §à§é§Ú§ë§Ö§ß§í.');
+    });
+
+    document.getElementById('jumpVoiceBtn').addEventListener('click', () => {
+      document.getElementById('voiceAssistantSection').scrollIntoView({ behavior: 'smooth', block: 'start' });
+    });
+
+    document.getElementById('jumpMirrorBtn').addEventListener('click', () => {
+      document.getElementById('coldMirrorSection').scrollIntoView({ behavior: 'smooth', block: 'start' });
+    });
+
+    document.getElementById('toggleMirrorApiPanelBtn').addEventListener('click', () => {
+      document.getElementById('mirrorApiPanel').classList.toggle('hidden');
+    });
+
+    document.querySelectorAll('.mirror-sample-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        document.getElementById('mirrorSituationInput').value = btn.getAttribute('data-sit') || '';
+        document.getElementById('mirrorBehaviorInput').value = btn.getAttribute('data-beh') || '';
+        runColdMirror(false);
+      });
+    });
+
+    document.getElementById('runColdMirrorBtn').addEventListener('click', () => {
+      runColdMirror(true);
+    });
+
+    document.getElementById('saveMirrorToJournalBtn').addEventListener('click', () => {
+      runColdMirror(false);
+      const entries = loadJson(STORAGE_KEYS.journal, []);
+      const sit = document.getElementById('mirrorSituationInput').value.trim();
+      const beh = document.getElementById('mirrorBehaviorInput').value.trim();
+      entries.push({
+        id: String(Date.now()),
+        date: new Date().toLocaleString('ru-RU', { day: '2-digit', month: 'long', hour: '2-digit', minute: '2-digit' }),
+        balance: document.getElementById('balancePercentView').textContent,
+        tone: `§·§à§Ý§à§Õ§ß§à§Ö §Ù§Ö§â§Ü§Ñ§Ý§à ¡¤ ${document.getElementById('mirrorRiskBadge').textContent}`,
+        summaryTitle: sit || beh || document.getElementById('mirrorVerdictHeadline').textContent,
+        dream: document.getElementById('dreamInput').value.trim(),
+        happening: sit || document.getElementById('happeningInput').value.trim(),
+        mood: beh ? `§±§à§Ó§Ö§Õ§Ö§ß§Ú§Ö: ${beh}` : document.getElementById('moodInput').value.trim(),
+        lila: document.getElementById('lilaCellTitle').textContent,
+        iching: document.getElementById('ichingTitleText').textContent
+      });
+      if (entries.length > 40) entries.shift();
+      saveJson(STORAGE_KEYS.journal, entries);
+      renderJournalList();
+      showToast('§²§Ñ§Ù§Ò§à§â ?§·§à§Ý§à§Õ§ß§à§Ö §Ù§Ö§â§Ü§Ñ§Ý§à? §ã§à§ç§â§Ñ§ß§×§ß §Ó §Õ§ß§Ö§Ó§ß§Ú§Ü.');
+    });
+
+    ['mirrorSituationInput', 'mirrorBehaviorInput', 'mirrorUseExternalApi', 'mirrorApiEndpoint', 'mirrorApiModel', 'mirrorApiKey'].forEach((id) => {
+      const el = document.getElementById(id);
+      if (!el) return;
+      const persistMirror = () => {
+        saveJson(STORAGE_KEYS.mirror, {
+          situation: document.getElementById('mirrorSituationInput').value.trim(),
+          behavior: document.getElementById('mirrorBehaviorInput').value.trim(),
+          useExternal: document.getElementById('mirrorUseExternalApi').checked,
+          endpoint: document.getElementById('mirrorApiEndpoint').value.trim(),
+          model: document.getElementById('mirrorApiModel').value.trim(),
+          apiKey: document.getElementById('mirrorApiKey').value.trim()
+        });
+        updateCompassAndAssistant(false);
+      };
+      el.addEventListener('input', persistMirror);
+      el.addEventListener('change', persistMirror);
+    });
+
+    // §±§à§Õ§Ü§Ý§ð§é§Ö§ß§Ú§Ö §æ§Ú§ä§ß§Ö§ã-§ä§â§Ö§Ü§Ö§â§à§Ó §Ú §à§Ü§ß§à §â§Ñ§Ù§â§Ö§ê§Ö§ß§Ú§Û Android
+    function renderTrackerState(tracker) {
+      const badge = document.getElementById('trackerStatusBadge');
+      const sleepEl = document.getElementById('trackerSleepVal');
+      const pulseEl = document.getElementById('trackerPulseVal');
+      const recEl = document.getElementById('trackerRecoveryVal');
+      const actEl = document.getElementById('trackerActivityVal');
+
+      if (tracker && tracker.connected) {
+        badge.textContent = tracker.mode === 'once' ? '§¯§Ñ §à§Õ§Ú§ß §â§Ñ§Ù' : '§±§à§Õ§Ü§Ý§ð§é§×§ß';
+        badge.className = 'text-xs px-3 py-1 rounded-full bg-[#698e7e]/20 text-[#345245] font-medium';
+        sleepEl.textContent = tracker.sleep;
+        pulseEl.textContent = `${tracker.pulse} §å§Õ/§Þ§Ú§ß`;
+        recEl.textContent = `${tracker.recovery}%`;
+        actEl.textContent = tracker.activity;
+      } else {
+        badge.textContent = tracker && tracker.denied ? '§©§Ñ§á§â§Ö§ë§Ö§ß§à' : '§¯§Ö §á§à§Õ§Ü§Ý§ð§é§×§ß';
+        badge.className = 'text-xs px-3 py-1 rounded-full bg-white/80 text-[#5d6c66]';
+        sleepEl.textContent = '¡ª';
+        pulseEl.textContent = '¡ª';
+        recEl.textContent = '¡ª';
+        actEl.textContent = '¡ª';
+      }
+    }
+
+    function applyTrackerSync(mode = 'always') {
+      const device = document.getElementById('trackerDeviceSelect').value;
+      const data = {
+        connected: true,
+        denied: false,
+        mode,
+        device,
+        sleep: '7 §é 35 §Þ§Ú§ß',
+        pulse: 60,
+        recovery: 82,
+        activity: '§²§à§Ó§ß§Ñ§ñ (6 400 §ê§Ñ§Ô§à§Ó)'
+      };
+      saveJson(STORAGE_KEYS.tracker, data);
+      renderTrackerState(data);
+
+      const claritySlider = document.getElementById('clarityEnergySlider');
+      claritySlider.value = 8;
+      const s3Slider = document.getElementById('scaleResource');
+      if (Number(s3Slider.value) < 0) s3Slider.value = 0;
+
+      updateCompassAndAssistant(false);
+      showToast(`${device} §á§à§Õ§Ü§Ý§ð§é§×§ß. §²§Ö§ã§å§â§ã §Ú §ê§Ü§Ñ§Ý§í §Þ§ñ§Ô§Ü§à §ã§à§Ô§Ý§Ñ§ã§à§Ó§Ñ§ß§í.`);
+    }
+
+    const permModal = document.getElementById('androidPermissionModal');
+    document.getElementById('requestTrackerBtn').addEventListener('click', () => {
+      document.getElementById('permissionDeviceTitle').textContent = document.getElementById('trackerDeviceSelect').value;
+      permModal.classList.remove('hidden');
+      permModal.classList.add('flex');
+    });
+
+    document.getElementById('allowAlwaysBtn').addEventListener('click', () => {
+      permModal.classList.add('hidden');
+      permModal.classList.remove('flex');
+      applyTrackerSync('always');
+    });
+
+    document.getElementById('allowOnceBtn').addEventListener('click', () => {
+      permModal.classList.add('hidden');
+      permModal.classList.remove('flex');
+      applyTrackerSync('once');
+    });
+
+    document.getElementById('denyPermissionBtn').addEventListener('click', () => {
+      permModal.classList.add('hidden');
+      permModal.classList.remove('flex');
+      const denied = { connected: false, denied: true };
+      saveJson(STORAGE_KEYS.tracker, denied);
+      renderTrackerState(denied);
+      updateCompassAndAssistant(false);
+      showToast('§¥§à§ã§ä§å§á §Ü §ä§â§Ö§Ü§Ö§â§å §Ù§Ñ§á§â§Ö§ë§×§ß. §ª§ã§á§à§Ý§î§Ù§å§ð§ä§ã§ñ §â§å§é§ß§í§Ö §à§ä§Þ§Ö§ä§Ü§Ú.');
+    });
+
+    document.getElementById('demoSyncTrackerBtn').addEventListener('click', () => {
+      applyTrackerSync('always');
+    });
+
+    // §­§à§Ü§Ñ§Ý§î§ß§í§Û §Õ§ß§Ö§Ó§ß§Ú§Ü §Ù§Ñ§á§Ú§ã§Ö§Û
+    function renderJournalList() {
+      const entries = loadJson(STORAGE_KEYS.journal, []);
+      const list = document.getElementById('journalList');
+
+      if (!entries.length) {
+        list.innerHTML = '<p class="text-xs text-[#5d6c66]">§©§Ñ§á§Ú§ã§Ö§Û §á§à§Ü§Ñ §ß§Ö§ä. §¯§Ñ§Ø§Þ§Ú§ä§Ö ?§³§à§ç§â§Ñ§ß§Ú§ä§î §â§Ñ§Ù§Ò§à§â §Ó §Õ§ß§Ö§Ó§ß§Ú§Ü? §Ó §à§Õ§ß§à§Þ §Ú§Ù §Ò§Ý§à§Ü§à§Ó §Ó§í§ê§Ö.</p>';
+        return;
+      }
+
+      list.innerHTML = entries.slice().reverse().map((item) => `
+        <div class="glass-inner p-4 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+          <div class="space-y-1">
+            <div class="text-xs text-[#5d6c66]">${escapeHtml(item.date)} ¡¤ ${escapeHtml(item.balance)} ¡¤ ${escapeHtml(item.tone)}</div>
+            <div class="text-sm font-medium text-[#2d3834]">${escapeHtml(item.summaryTitle)}</div>
+            ${item.dream ? `<div class="text-xs text-[#41504b]"><strong>§³§à§ß:</strong> ${escapeHtml(item.dream)}</div>` : ''}
+            ${item.mood ? `<div class="text-xs text-[#41504b]"><strong>§¶§à§ß / §á§à§Ó§Ö§Õ§Ö§ß§Ú§Ö:</strong> ${escapeHtml(item.mood)}</div>` : ''}
+            <div class="text-xs text-[#537466]">${escapeHtml(item.lila)} ¡¤ ${escapeHtml(item.iching)}</div>
+          </div>
+          <div class="flex items-center gap-2 self-start sm:self-center shrink-0">
+            <button type="button" data-load-id="${item.id}" class="load-journal-btn pill-btn px-3 py-1.5 text-xs bg-white/85 hover:bg-white text-[#2d3834]">
+              §°§ä§Ü§â§í§ä§î
+            </button>
+            <button type="button" data-del-id="${item.id}" class="del-journal-btn pill-btn px-3 py-1.5 text-xs bg-white/65 hover:bg-white text-[#6d4c41]">
+              §µ§Õ§Ñ§Ý§Ú§ä§î
+            </button>
+          </div>
+        </div>
+      `).join('');
+
+      list.querySelectorAll('.load-journal-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const id = btn.getAttribute('data-load-id');
+          const all = loadJson(STORAGE_KEYS.journal, []);
+          const found = all.find((x) => x.id === id);
+          if (found) {
+            document.getElementById('dreamInput').value = found.dream || '';
+            document.getElementById('happeningInput').value = found.happening || '';
+            document.getElementById('moodInput').value = found.mood || '';
+            updateCompassAndAssistant(true);
+            showToast('§©§Ñ§á§Ú§ã§î §Ù§Ñ§Ô§â§å§Ø§Ö§ß§Ñ §Ó §á§à§Ý§ñ §Ù§Ñ§Þ§Ö§ä§à§Ü.');
+          }
+        });
+      });
+
+      list.querySelectorAll('.del-journal-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const id = btn.getAttribute('data-del-id');
+          const all = loadJson(STORAGE_KEYS.journal, []).filter((x) => x.id !== id);
+          saveJson(STORAGE_KEYS.journal, all);
+          renderJournalList();
+          showToast('§©§Ñ§á§Ú§ã§î §å§Õ§Ñ§Ý§Ö§ß§Ñ §Ú§Ù §Õ§ß§Ö§Ó§ß§Ú§Ü§Ñ.');
+        });
+      });
+    }
+
+    document.getElementById('saveAssistantToJournalBtn').addEventListener('click', () => {
+      updateCompassAndAssistant(false);
+      const entries = loadJson(STORAGE_KEYS.journal, []);
+      const dream = document.getElementById('dreamInput').value.trim();
+      const happening = document.getElementById('happeningInput').value.trim();
+      const mood = document.getElementById('moodInput').value.trim();
+      const intention = document.getElementById('intentionInput').value.trim();
+
+      entries.push({
+        id: String(Date.now()),
+        date: new Date().toLocaleString('ru-RU', { day: '2-digit', month: 'long', hour: '2-digit', minute: '2-digit' }),
+        balance: document.getElementById('balancePercentView').textContent,
+        tone: document.getElementById('analysisTonePill').textContent.replace('§´§à§ß: ', ''),
+        summaryTitle: intention || happening || dream || '§²§Ñ§Ù§Ò§à§â §ã§à§ã§ä§à§ñ§ß§Ú§ñ §Ú §ß§Ñ§ã§ä§â§à§Ö§ß§Ú§ñ',
+        dream,
+        happening,
+        mood,
+        lila: document.getElementById('lilaCellTitle').textContent,
+        iching: document.getElementById('ichingTitleText').textContent
+      });
+      if (entries.length > 40) entries.shift();
+      saveJson(STORAGE_KEYS.journal, entries);
+      renderJournalList();
+      showToast('§²§Ñ§Ù§Ò§à§â §ã§à§ç§â§Ñ§ß§×§ß §Ó §Õ§ß§Ö§Ó§ß§Ú§Ü §ß§Ñ§Ò§Ý§ð§Õ§Ö§ß§Ú§Û.');
+    });
+
+    document.getElementById('clearJournalBtn').addEventListener('click', () => {
+      saveJson(STORAGE_KEYS.journal, []);
+      renderJournalList();
+      showToast('§¥§ß§Ö§Ó§ß§Ú§Ü §à§é§Ú§ë§Ö§ß.');
+    });
+
+    // §¥§í§ç§Ñ§ä§Ö§Ý§î§ß§Ñ§ñ §á§Ñ§å§Ù§Ñ 4-4-6
+    const breathModal = document.getElementById('breathModal');
+    const breathOrb = document.getElementById('breathOrb');
+    const breathSeconds = document.getElementById('breathSeconds');
+    const breathPhaseLabel = document.getElementById('breathPhaseLabel');
+    const toggleBreathBtn = document.getElementById('toggleBreathBtn');
+
+    let breathTimer = null;
+    let breathRunning = false;
+    const BREATH_PHASES = [
+      { title: '§³§á§à§Ü§à§Û§ß§í§Û §Ó§Õ§à§ç', sec: 4, cls: 'inhale' },
+      { title: '§®§ñ§Ô§Ü§Ñ§ñ §Ù§Ñ§Õ§Ö§â§Ø§Ü§Ñ', sec: 4, cls: 'hold' },
+      { title: '§±§Ý§Ñ§Ó§ß§í§Û §Ó§í§Õ§à§ç', sec: 6, cls: 'exhale' }
+    ];
+
+    function resetBreath() {
+      breathRunning = false;
+      clearInterval(breathTimer);
+      breathTimer = null;
+      breathOrb.className = 'breath-orb exhale
